@@ -33,6 +33,7 @@
 @layer base {
   :root {
     --blend: multiply;
+    --mark: url("./assets/mark.png");
     color-scheme: light;
   }
 
@@ -46,6 +47,7 @@
       --color-blue-tint: oklch(0.38 0.09 255);
       --color-alert: oklch(0.4 0.12 355);
       --blend: screen;
+      --mark: url("./assets/mark-dark.png");
       color-scheme: dark;
     }
   }
@@ -59,6 +61,7 @@
     --color-blue-tint: oklch(0.38 0.09 255);
     --color-alert: oklch(0.4 0.12 355);
     --blend: screen;
+    --mark: url("./assets/mark-dark.png");
     color-scheme: dark;
   }
 
