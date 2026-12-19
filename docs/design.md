@@ -47,7 +47,7 @@ Round only for stamps (votes) and keys. Phone first; columns stack.
 
 **Logo.** Two overlapping speech bubbles, pink and blue, with the overprint
 where they meet, next to the outlined wordmark. `docs/brand/` holds the
-lockup, wordmark and mark for light and dark; `ui/public/favicon.svg` is the
+lockup, wordmark and mark for light and dark; until 2026-12-19 the favicon was this
 mark.
 
 **Tells avoided.** Inter or Space Grotesk as the voice, violet primary,
@@ -112,3 +112,24 @@ Narrow windows only have to not break.
 Informed by: the measurements in `ui-plan.md`, print vocabulary (registration,
 halftone, rubber stamps, the roller pass) and how the board read with four
 people at once in the seeded retros.
+
+## 2026-12-19: the mark as a sticker
+
+The two bubbles are now soft, puffy objects modelled and rendered in Blender,
+with the overprint still where they meet, inside a chunky ink outline over a
+hard offset block, the same misregistered second ink the solid buttons use.
+Light is the paper tile with an ink outline; dark is a riso-ink tile.
+
+`docs/brand/3d/` holds the scripts and the full 1440px tiles:
+
+- `mark.py` renders the bubbles (`blender -b -P mark.py -- light|dark out.png 1440`)
+- `sticker.py` adds the outline, the offset and the ground
+  (`-- render.png tile.png F4F6F8 0E3685` light, `0E3685 0E1624` dark)
+- `icons.py` cuts the favicons, the touch icon and the bar's mark from the tiles
+
+The favicon SVG carries both tiles and follows the system theme; the board
+bar's mark is picked by the `--mark` token, so it follows the theme switch.
+The flat SVGs in `docs/brand/` stay for the lockup.
+
+Informed by: an earlier pass as flat cut slabs of ink read as too cold, and
+how each ground held up at 16 and 32px.
