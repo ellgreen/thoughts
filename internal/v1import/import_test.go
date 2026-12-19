@@ -26,6 +26,10 @@ type fixture struct {
 	Fresh       string `json:"fresh"`
 }
 
+// fixturesWritten is when the fixtures' v1 cookies were issued; they would
+// otherwise expire 30 days later and fail these tests.
+var fixturesWritten = time.Date(2026, 10, 21, 11, 0, 0, 0, time.UTC)
+
 func open(t *testing.T, version string) (*sql.DB, string, fixture) {
 	t.Helper()
 	dir := t.TempDir()
@@ -152,11 +156,16 @@ func TestImport(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if id, ok := sessions.UserID(fx.PriyaCookie); !ok || id != fx.PriyaID {
+			then := sessions.WithClock(func() time.Time { return fixturesWritten })
+			if id, ok := then.UserID(fx.PriyaCookie); !ok || id != fx.PriyaID {
 				t.Fatalf("cookie gave %q, %v", id, ok)
 			}
-			if _, ok := sessions.UserID(fx.PriyaCookie + "x"); ok {
+			if _, ok := then.UserID(fx.PriyaCookie + "x"); ok {
 				t.Fatal("a tampered cookie was accepted")
+			}
+			later := sessions.WithClock(func() time.Time { return fixturesWritten.Add(31 * 24 * time.Hour) })
+			if _, ok := later.UserID(fx.PriyaCookie); ok {
+				t.Fatal("a cookie older than 30 days was accepted")
 			}
 		})
 	}

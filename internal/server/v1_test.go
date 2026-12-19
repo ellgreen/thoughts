@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/ellgreen/thoughts/internal/auth"
 	"github.com/ellgreen/thoughts/internal/db"
@@ -52,6 +53,8 @@ func TestAV1CookieSignsYouInAsTheSamePerson(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	written := time.Date(2026, 10, 21, 11, 0, 0, 0, time.UTC)
+	v1 = v1.WithClock(func() time.Time { return written })
 	a := &app{store: store.New(d), providers: []auth.Provider{auth.Name{}}, hubs: live.NewHubs(), v1: v1}
 
 	r := httptest.NewRequest(http.MethodGet, "/api/me", nil)
