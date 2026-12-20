@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
-  <img alt="thoughts" src="docs/brand/logo.svg" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
+  <img alt="thoughts" src="docs/brand/logo.png" width="360">
 </picture>
 
 Retros where everyone writes first and reads later.

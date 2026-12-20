@@ -129,7 +129,24 @@ Light is the paper tile with an ink outline; dark is a riso-ink tile.
 
 The favicon SVG carries both tiles and follows the system theme; the board
 bar's mark is picked by the `--mark` token, so it follows the theme switch.
-The flat SVGs in `docs/brand/` stay for the lockup.
 
 Informed by: an earlier pass as flat cut slabs of ink read as too cold, and
 how each ground held up at 16 and 32px.
+
+## 2026-12-20: the wordmark as a sticker, and no tile in the app
+
+The wordmark is rendered the same way: blue puffy letters over the pink ones,
+misregistered as in the flat wordmark, inside the same outline and offset
+block. In the app and the README, the mark and wordmark have no ground, so
+they sit on whatever paper the page has; only the favicons keep the tile.
+On dark stock the outline is riso blue and the offset is near black.
+
+- `wordmark.py` renders the letters from the outlines in `wordmark.svg`
+  (`-- light ../wordmark.svg out.png 2400`, `-- dark ../wordmark-dark.svg ...`)
+- `sticker.py` with `none` as the ground leaves it transparent
+  (`-- render.png out.png none 0E3685` light, `none 0E3685 060A12` dark)
+- `icons.py` (`-- . ../../../ui ..`) cuts the favicons from the tiles, and the
+  app's mark and wordmark and the README lockup (`docs/brand/logo*.png`) from
+  `mark-cut*.png` and `wordmark*.png`
+
+The flat SVGs in `docs/brand/` are the source outlines and stay for print.
