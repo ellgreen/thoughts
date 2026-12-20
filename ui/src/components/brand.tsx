@@ -1,17 +1,10 @@
 const sizes = {
-  sm: "text-[28px]",
-  lg: "text-[clamp(64px,14vw,128px)]",
+  sm: "h-[34px] bg-(image:--wordmark)",
+  lg: "h-[clamp(76px,17vw,150px)] bg-(image:--wordmark-lg)",
 };
 
 export function Wordmark({ size = "sm" }: { size?: keyof typeof sizes }) {
-  return (
-    <span className={`relative inline-block font-display leading-none ${sizes[size]}`}>
-      <span aria-hidden="true" className="absolute top-[0.035em] left-[0.045em] text-pink">
-        thoughts
-      </span>
-      <span className="relative text-blue">thoughts</span>
-    </span>
-  );
+  return <span role="img" aria-label="thoughts" className={`inline-block aspect-[320/85] bg-contain bg-left bg-no-repeat align-middle ${sizes[size]}`} />;
 }
 
 export function Mark({ size = 32 }: { size?: number }) {

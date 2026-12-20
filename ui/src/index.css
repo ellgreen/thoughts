@@ -34,6 +34,8 @@
   :root {
     --blend: multiply;
     --mark: url("./assets/mark.png");
+    --wordmark: url("./assets/wordmark.webp");
+    --wordmark-lg: url("./assets/wordmark-lg.webp");
     color-scheme: light;
   }
 
@@ -48,6 +50,8 @@
       --color-alert: oklch(0.4 0.12 355);
       --blend: screen;
       --mark: url("./assets/mark-dark.png");
+      --wordmark: url("./assets/wordmark-dark.webp");
+      --wordmark-lg: url("./assets/wordmark-lg-dark.webp");
       color-scheme: dark;
     }
   }
@@ -62,6 +66,8 @@
     --color-alert: oklch(0.4 0.12 355);
     --blend: screen;
     --mark: url("./assets/mark-dark.png");
+    --wordmark: url("./assets/wordmark-dark.webp");
+    --wordmark-lg: url("./assets/wordmark-lg-dark.webp");
     color-scheme: dark;
   }
 
