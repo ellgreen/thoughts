@@ -159,6 +159,7 @@ func (a *app) handler() http.Handler {
 	mux.Handle("POST /api/retros/{id}/summary/link", a.requireUser(a.shareSummary))
 	mux.Handle("DELETE /api/retros/{id}/summary/link", a.requireUser(a.stopSharingSummary))
 	mux.HandleFunc("GET /api/summaries/{token}", a.sharedSummary)
+	mux.Handle("GET /api/retros/{id}/came-up", a.requireUser(a.cameUp))
 	mux.Handle("GET /api/tags", a.requireUser(a.listTags))
 	mux.Handle("GET /api/tags/{tag}", a.requireUser(a.tag))
 	mux.Handle("GET /api/teams", a.requireUser(a.listTeams))

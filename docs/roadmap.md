@@ -96,6 +96,7 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 - [x] A start time, and writing before the meeting
 - [x] A summary to wrap up with, which can be shared by link
 - [x] Link previews
+- [x] "This came up before" while discussing
 
 ## Later
 

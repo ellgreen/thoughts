@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button, Checkbox, Input, Label, TextField, ToggleButton } from "react-aria-components";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { enter, move } from "@/components/motion";
 import { Sheet } from "@/components/dialog";
@@ -7,7 +8,8 @@ import { IconButton } from "@/components/icon-button";
 import { Icon } from "@/components/icons";
 import { button, input } from "@/components/ui";
 import { Kbd, useShortcut } from "@/keys/keys";
-import { formatDueOn, type Action } from "@/lib/retro";
+import { cameUpQuery, formatDueOn, type Action } from "@/lib/retro";
+import { CameUp } from "./came-up";
 import { useChanges } from "./changes";
 import { Pile, Stamps } from "./columns";
 import { useBoard } from "./context";
@@ -36,6 +38,7 @@ export function Discuss() {
   const { board, run } = useBoard();
   const columnIndex = new Map(board.retro.columns.map((c, i) => [c.id, i]));
   const ranked = [...board.groups].sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0));
+  const { data: cameUp } = useQuery(cameUpQuery(board));
   const [follow, setFollow] = useState(readFollow);
   const [focus, setFocus] = useState(false);
   const spot = board.spotlight;
@@ -130,6 +133,7 @@ export function Discuss() {
                   <div className="flex min-w-0 flex-col gap-2">
                     <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="text-sm font-bold text-ink-soft">{column?.title}</span>
+                      <CameUp list={cameUp?.[g.id]} />
                       {here && (
                         <span className="inline-flex items-center rounded-control bg-ink pl-2.5 text-sm font-semibold text-paper">
                           Everyone's here
