@@ -22,6 +22,8 @@ small Docker image with SQLite inside, so there's nothing else to run.
   yours.
 - **Actions that don't get lost.** A team's next retro opens with what the
   last one left unfinished: tick it off, carry it over or drop it.
+- **Start before the meeting.** Give a retro a start time and share the link,
+  and people can write when it suits them.
 - **Run the room together.** A shared timer, an "I'm done" count, and a
   spotlight that brings everyone to the group being discussed. There's no
   host: anyone can do anything.

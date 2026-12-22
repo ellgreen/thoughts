@@ -62,11 +62,12 @@ func (a *app) createRetro(w http.ResponseWriter, r *http.Request, u store.User) 
 		Tags     []string `json:"tags"`
 		Unlisted bool     `json:"unlisted"`
 		TeamID   string   `json:"teamId"`
+		StartsAt string   `json:"startsAt"`
 	}
 	if !readJSON(w, r, &in) {
 		return
 	}
-	nr := store.NewRetro{Title: in.Title, Tags: in.Tags, Unlisted: in.Unlisted, TeamID: in.TeamID}
+	nr := store.NewRetro{Title: in.Title, Tags: in.Tags, Unlisted: in.Unlisted, TeamID: in.TeamID, StartsAt: in.StartsAt}
 	for _, c := range in.Columns {
 		nr.Columns = append(nr.Columns, store.ColumnInput{Title: c.Title, Description: c.Description})
 	}

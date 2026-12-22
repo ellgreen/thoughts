@@ -21,6 +21,7 @@ export type Retro = {
   columns: Column[];
   recap: string;
   teamId: string;
+  startsAt: string;
   createdAt: string;
 };
 
@@ -130,6 +131,7 @@ export type NewRetro = {
   tags: string[];
   unlisted: boolean;
   teamId?: string;
+  startsAt?: string;
 };
 
 export const createRetro = (r: NewRetro) => api<Retro>("/api/retros", { method: "POST", body: r });
