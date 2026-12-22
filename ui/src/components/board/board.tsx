@@ -15,6 +15,7 @@ import { MovePicker } from "./move";
 import { NoteEditor } from "./note-editor";
 import { AIPanel } from "./suggestions";
 import { LastTime } from "./facilitation";
+import { Mood } from "./mood";
 import { Waiting } from "./waiting";
 
 export function RetroBoard({ retroId, title, me, gifSearch, ai }: { retroId: string; title: string; me: string; gifSearch: boolean; ai: boolean }) {
@@ -89,6 +90,7 @@ export function RetroBoard({ retroId, title, me, gifSearch, ai }: { retroId: str
         <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-1 empty:hidden">
             <Waiting />
+            <Mood />
             <LastTime />
           </div>
           {ai ? <AIPanel /> : null}

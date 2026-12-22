@@ -18,6 +18,8 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
+
+	"github.com/ellgreen/thoughts/internal/store"
 )
 
 // TestSoak runs several retros at once against the real server and an
@@ -367,6 +369,9 @@ func (c *soakClient) check(b *boardResource) {
 	if used != b.Votes.Used || b.Votes.Used > b.Votes.Max {
 		fail("votes used %d (groups say %d) of %d", b.Votes.Used, used, b.Votes.Max)
 	}
+	if m := b.Mood; (m.Average != 0 || m.Count != 0) && (stage == "reflect" || m.Count < store.MinMoods || m.Average < 1 || m.Average > 5) {
+		fail("mood shown wrongly: %+v", m)
+	}
 	if stage == "reflect" && len(b.Suggestions) > 0 {
 		fail("suggestions shown while reflecting")
 	}
@@ -527,7 +532,9 @@ func (c *soakClient) act(b *boardResource) {
 			c.do("note.delete", map[string]string{"id": mine[pick(len(mine))].ID})
 		case r < 0.82 && len(mine) > 0:
 			c.do("note.move", map[string]string{"id": mine[pick(len(mine))].ID, "columnId": column})
-		case r < 0.9:
+		case r < 0.86:
+			c.do("mood.set", map[string]int{"mood": 1 + pick(5)})
+		case r < 0.92:
 			c.do("ready.set", map[string]bool{"ready": c.rng.Float64() < 0.5})
 		default:
 			c.do([]string{"timer.start", "timer.add", "timer.pause", "timer.resume", "timer.clear"}[pick(5)], map[string]int{"seconds": 30 + pick(300)})

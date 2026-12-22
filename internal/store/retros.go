@@ -48,9 +48,11 @@ type Retro struct {
 	Timer     Timer
 	Spotlight string
 	StartsAt  *time.Time
-	CreatedAt time.Time
-	Tags      []string
-	Columns   []Column
+	// MoodsClosed is set once the room has first moved on from reflecting.
+	MoodsClosed bool
+	CreatedAt   time.Time
+	Tags        []string
+	Columns     []Column
 }
 
 // Timer is running when EndsAt is set, paused when Left is above zero, and
@@ -144,13 +146,13 @@ type querier interface {
 }
 
 const retroFields = `r.id, r.title, r.stage, r.max_votes, r.unlisted, r.recap, COALESCE(r.team_id, ''), r.timer_ends_at, r.timer_left,
-	COALESCE(r.spotlight_group_id, ''), r.starts_at, r.created_at`
+	COALESCE(r.spotlight_group_id, ''), r.starts_at, r.moods_closed, r.created_at`
 
 func scanRetro(row interface{ Scan(...any) error }, r *Retro, extra ...any) error {
 	var created string
 	var ends, starts sql.NullString
 	var left sql.NullInt64
-	dst := append([]any{&r.ID, &r.Title, &r.Stage, &r.MaxVotes, &r.Unlisted, &r.Recap, &r.TeamID, &ends, &left, &r.Spotlight, &starts, &created}, extra...)
+	dst := append([]any{&r.ID, &r.Title, &r.Stage, &r.MaxVotes, &r.Unlisted, &r.Recap, &r.TeamID, &ends, &left, &r.Spotlight, &starts, &r.MoodsClosed, &created}, extra...)
 	if err := row.Scan(dst...); err != nil {
 		return err
 	}
@@ -272,7 +274,7 @@ func (s *Store) SetStage(ctx context.Context, id string, to Stage) error {
 		if d := to.index() - r.Stage.index(); d != 1 && d != -1 {
 			return Problem("Stages move one step at a time.")
 		}
-		_, err = tx.ExecContext(ctx, `UPDATE retros SET stage = ?, updated_at = ? WHERE id = ?`, to, stamp(s.now()), id)
+		_, err = tx.ExecContext(ctx, `UPDATE retros SET stage = ?, moods_closed = moods_closed OR ?, updated_at = ? WHERE id = ?`, to, to != Reflect, stamp(s.now()), id)
 		return err
 	})
 }

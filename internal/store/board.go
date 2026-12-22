@@ -62,6 +62,7 @@ type Board struct {
 	Suggestions []Suggestion
 	// Ready is who has said they're done with the current stage.
 	Ready []string
+	Moods []MoodRow
 	Team  *Team
 	// LastTime is the team's open actions from earlier retros.
 	LastTime []OpenAction
@@ -113,6 +114,10 @@ func (s *Store) Board(ctx context.Context, retroID string) (Board, error) {
 	}
 	if err := scanAll(ctx, s.db, &b.Ready, `SELECT user_id FROM ready WHERE retro_id = ? AND stage = ?`, []any{retroID, b.Retro.Stage},
 		func(r *sql.Rows, id *string) error { return r.Scan(id) }); err != nil {
+		return b, err
+	}
+	if err := scanAll(ctx, s.db, &b.Moods, `SELECT user_id, mood FROM moods WHERE retro_id = ?`, []any{retroID},
+		func(r *sql.Rows, m *MoodRow) error { return r.Scan(&m.UserID, &m.Mood) }); err != nil {
 		return b, err
 	}
 	if b.Retro.TeamID == "" {

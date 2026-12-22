@@ -68,6 +68,28 @@ func TestVoteTotalsWaitForDiscussion(t *testing.T) {
 	}
 }
 
+func TestMoodIsYourOwnUntilEnoughCheckInAndReflectingEnds(t *testing.T) {
+	moods := []store.MoodRow{{UserID: "priya", Mood: 5}, {UserID: "sam", Mood: 1}, {UserID: "jo", Mood: 3}, {UserID: "kofi", Mood: 2}}
+	cases := []struct {
+		name  string
+		stage store.Stage
+		moods []store.MoodRow
+		want  moodResource
+	}{
+		{"reflecting", store.Reflect, moods, moodResource{Open: true, Mine: 5}},
+		{"two people", store.Group, moods[:2], moodResource{Mine: 5}},
+		{"three people", store.Group, moods[:3], moodResource{Mine: 5, Average: 3, Count: 3}},
+		{"without your own", store.Discuss, moods[1:], moodResource{Average: 2, Count: 3}},
+	}
+	for _, c := range cases {
+		b := sampleBoard(c.stage)
+		b.Moods = c.moods
+		if got := project(b, "priya", 1, time.Now()).Mood; got != c.want {
+			t.Errorf("%s: mood = %+v, want %+v", c.name, got, c.want)
+		}
+	}
+}
+
 func mustJSON(t *testing.T, v any) string {
 	t.Helper()
 	b, err := json.Marshal(v)

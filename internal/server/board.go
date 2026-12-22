@@ -21,6 +21,7 @@ type boardResource struct {
 	Timer     timerResource        `json:"timer"`
 	Ready     []string             `json:"ready"`
 	Spotlight string               `json:"spotlight"`
+	Mood      moodResource         `json:"mood"`
 	Team      *teamResource        `json:"team"`
 	LastTime  []openActionResource `json:"lastTime"`
 }
@@ -28,6 +29,15 @@ type boardResource struct {
 type timerResource struct {
 	EndsAt string `json:"endsAt,omitempty"`
 	Left   int    `json:"left,omitempty"`
+}
+
+type moodResource struct {
+	Open bool `json:"open"`
+	Mine int  `json:"mine,omitempty"`
+	// Average and Count are set once the room has moved on from reflecting
+	// and enough people have checked in.
+	Average float64 `json:"average,omitempty"`
+	Count   int     `json:"count,omitempty"`
 }
 
 type teamResource struct {
@@ -136,6 +146,7 @@ func project(b store.Board, viewer string, version int64, now time.Time) boardRe
 	} else {
 		out.Timer.Left = t.Left
 	}
+	out.Mood = projectMood(b, viewer)
 	if b.Team != nil {
 		out.Team = &teamResource{ID: b.Team.ID, Slug: b.Team.Slug, Name: b.Team.Name}
 	}
@@ -206,6 +217,22 @@ func project(b store.Board, viewer string, version int64, now time.Time) boardRe
 
 	for _, a := range b.Actions {
 		out.Actions = append(out.Actions, actionResource{ID: a.ID, What: a.What, Who: a.Who, DueOn: a.DueOn, Done: a.DoneAt != nil, CarriedFrom: a.CarriedFrom})
+	}
+	return out
+}
+
+func projectMood(b store.Board, viewer string) moodResource {
+	reflecting := b.Retro.Stage == store.Reflect
+	out := moodResource{Open: reflecting && !b.Retro.MoodsClosed}
+	sum := 0
+	for _, m := range b.Moods {
+		sum += m.Mood
+		if m.UserID == viewer {
+			out.Mine = m.Mood
+		}
+	}
+	if n := len(b.Moods); !reflecting && n >= store.MinMoods {
+		out.Average, out.Count = float64(sum)/float64(n), n
 	}
 	return out
 }

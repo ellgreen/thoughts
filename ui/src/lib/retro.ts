@@ -75,11 +75,13 @@ export type Board = {
   timer: { endsAt?: string; left?: number };
   ready: string[];
   spotlight: string;
+  mood: { open: boolean; mine?: number; average?: number; count?: number };
   team: Team | null;
   lastTime: OpenAction[];
 };
 
 export type Team = { id: string; slug: string; name: string };
+export type RetroMood = { retroId: string; title: string; at: string; average: number; count: number };
 export type TeamSummary = Team & { retros: number; openActions: number };
 
 export const teamsQuery = queryOptions({
@@ -90,7 +92,7 @@ export const teamsQuery = queryOptions({
 export const teamQuery = (slug: string) =>
   queryOptions({
     queryKey: ["team", slug],
-    queryFn: () => api<{ team: Team; retros: RetroSummary[]; openActions: OpenAction[] }>(`/api/teams/${encodeURIComponent(slug)}`),
+    queryFn: () => api<{ team: Team; retros: RetroSummary[]; openActions: OpenAction[]; moods: RetroMood[] }>(`/api/teams/${encodeURIComponent(slug)}`),
   });
 
 export const createTeam = (name: string, fromTag?: string) => api<Team>("/api/teams", { method: "POST", body: { name, fromTag } });

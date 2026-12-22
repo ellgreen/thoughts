@@ -90,6 +90,11 @@ var commands = map[string]command{
 	}) error {
 		return s.SetReady(ctx, id, u.ID, a.Ready)
 	}),
+	"mood.set": on(func(ctx context.Context, s *store.Store, id string, u store.User, a struct {
+		Mood int `json:"mood"`
+	}) error {
+		return s.SetMood(ctx, id, u.ID, a.Mood)
+	}),
 	"spotlight.set": on(func(ctx context.Context, s *store.Store, id string, _ store.User, a struct {
 		GroupID string `json:"groupId"`
 	}) error {

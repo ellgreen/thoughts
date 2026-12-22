@@ -3,6 +3,7 @@ package server
 import (
 	"errors"
 	"net/http"
+	"time"
 
 	"github.com/ellgreen/thoughts/internal/store"
 )
@@ -185,6 +186,14 @@ func (a *app) createTeam(w http.ResponseWriter, r *http.Request, _ store.User) {
 	writeJSON(w, http.StatusCreated, teamResource{ID: t.ID, Slug: t.Slug, Name: t.Name})
 }
 
+type retroMoodResource struct {
+	RetroID string  `json:"retroId"`
+	Title   string  `json:"title"`
+	At      string  `json:"at"`
+	Average float64 `json:"average"`
+	Count   int     `json:"count"`
+}
+
 func (a *app) team(w http.ResponseWriter, r *http.Request, _ store.User) {
 	t, err := a.store.TeamBySlug(r.Context(), r.PathValue("slug"))
 	if errors.Is(err, store.ErrNotFound) {
@@ -205,7 +214,16 @@ func (a *app) team(w http.ResponseWriter, r *http.Request, _ store.User) {
 		fail(w, r, err)
 		return
 	}
+	moods, err := a.store.TeamMoods(r.Context(), t.ID)
+	if err != nil {
+		fail(w, r, err)
+		return
+	}
+	trend := make([]retroMoodResource, 0, len(moods))
+	for _, m := range moods {
+		trend = append(trend, retroMoodResource{RetroID: m.RetroID, Title: m.Title, At: m.At.Format(time.RFC3339), Average: m.Average, Count: m.Count})
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"team": teamResource{ID: t.ID, Slug: t.Slug, Name: t.Name}, "retros": summaries(retros), "openActions": openActions(open),
+		"team": teamResource{ID: t.ID, Slug: t.Slug, Name: t.Name}, "retros": summaries(retros), "openActions": openActions(open), "moods": trend,
 	})
 }
