@@ -157,3 +157,13 @@ Rules out reading replies or messaging people directly.
 - There's no "ended" stage, so posting is a button and never automatic.
 - A post is recorded before it is sent. For reminders that means at most once:
   a crash or a failed send loses one rather than repeating it.
+
+## 2026-12-22: demo mode is a separate list of routes, and knows its own retros
+
+`THOUGHTS_DEMO` serves its own short list of routes and commands rather than
+the usual ones with some removed, so a new feature is off in a public demo
+until someone adds it. A demo retro is one created by a simulated host, who
+never has a session, so nothing a real person makes can match what the
+hourly clean-up deletes, and demo mode refuses to start on a database holding
+anything else. Simulated people go through the hub and the same commands as
+everyone else. Rules out a shared demo retro wiped on a timer.

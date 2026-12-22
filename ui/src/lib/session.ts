@@ -2,10 +2,11 @@ import { queryOptions } from "@tanstack/react-query";
 import { api, ApiError } from "./api";
 
 export type User = { id: string; name: string };
-export type Me = { user: User; features: { gifSearch: boolean; ai: boolean } };
+export type Demo = { retroId: string; clearsAt: string };
+export type Me = { user: User; features: { gifSearch: boolean; ai: boolean }; demo?: Demo };
 
 export type Field = { name: string; label: string; type: string; autocomplete?: string; help?: string };
-export type Provider = { id: string; label: string; kind: "form" | "redirect"; fields?: Field[]; startUrl?: string };
+export type Provider = { id: string; label: string; kind: "form" | "redirect" | "demo"; fields?: Field[]; startUrl?: string };
 
 export const meQuery = queryOptions({
   queryKey: ["me"],
@@ -28,6 +29,8 @@ export const providersQuery = queryOptions({
 
 export const signIn = (provider: string, values: Record<string, string>) =>
   api<Me>(`/api/auth/${encodeURIComponent(provider)}`, { method: "POST", body: values });
+
+export const startDemo = () => api<Me>("/api/demo", { method: "POST" });
 
 export const signOut = () => api<void>("/api/auth/signout", { method: "POST" });
 
