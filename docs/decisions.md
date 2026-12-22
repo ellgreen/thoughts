@@ -139,3 +139,21 @@ Rules out reading replies or messaging people directly.
 - There's no "ended" stage, so posting is a button and never automatic.
 - A post is recorded before it is sent. For reminders that means at most once:
   a crash or a failed send loses one rather than repeating it.
+
+## 2026-12-22: "came up before" is matched by words, and fetched, not framed
+
+In Discuss, a group says when the same team's earlier retros had the same
+theme. `internal/themes` compares titles and note text by their words, with
+common retro words counting for less. No AI: it works on every install and
+gives everyone the same answer. It prefers missing a match to making a wrong
+one, so rewordings with no words in common are missed.
+
+It is its own request (`GET /api/retros/{id}/came-up`) rather than part of the
+board frame. A frame is built for every person after every change, and this
+reads up to 50 earlier retros to give an answer that only changes when a group
+is renamed or the retro changes team, so the browser asks again only then.
+
+An earlier retro counts once it is in Discuss. Unlisted ones are left out
+altogether, count included: "third time" beside one link would give the other
+away. Old notes and authors are never sent, only the retro's title and date
+and the actions that match the group, without who had them.

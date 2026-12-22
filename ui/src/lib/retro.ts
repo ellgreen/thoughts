@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { api } from "./api";
 
 export type Stage = "reflect" | "group" | "vote" | "discuss";
@@ -133,6 +133,19 @@ export const retroQuery = (id: string) =>
   queryOptions({
     queryKey: ["retro", id],
     queryFn: () => api<Retro>(`/api/retros/${encodeURIComponent(id)}`),
+  });
+
+export type Occurrence = { retroId: string; title: string; createdAt: string; actions: { what: string; state: "done" | "open" | "carried" | "dropped" }[] };
+
+// The answer only changes with the team and the groups' names, so those are
+// the key and a board frame alone never asks again.
+export const cameUpQuery = (board: Board) =>
+  queryOptions({
+    queryKey: ["came-up", board.retro.id, board.retro.teamId, board.groups.map((g) => [g.id, g.title])],
+    queryFn: () => api<{ groups: Record<string, Occurrence[]> }>(`/api/retros/${board.retro.id}/came-up`).then((r) => r.groups),
+    enabled: board.retro.stage === "discuss" && !!board.retro.teamId,
+    staleTime: 10 * 60_000,
+    placeholderData: keepPreviousData,
   });
 
 export type NewRetro = {
