@@ -68,6 +68,10 @@ func provider[T auth.Provider](a *app, id string) (T, bool) {
 	return zero, false
 }
 
+func (a *app) https(r *http.Request) bool {
+	return a.tls || r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https")
+}
+
 // localPath keeps a return address on this site, so a crafted link can't
 // bounce someone elsewhere after they sign in. Browsers drop tabs and
 // newlines from a Location and read a backslash as a slash, so "/\t/x.com"
@@ -208,7 +212,7 @@ func (a *app) cookie(r *http.Request, name, value string, lifetime time.Duration
 		Path:     "/",
 		MaxAge:   maxAge,
 		HttpOnly: true,
-		Secure:   a.tls || r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https"),
+		Secure:   a.https(r),
 		SameSite: http.SameSiteLaxMode,
 	}
 }
