@@ -24,6 +24,8 @@ small Docker image with SQLite inside, so there's nothing else to run.
   last one left unfinished: tick it off, carry it over or drop it.
 - **Start before the meeting.** Give a retro a start time and share the link,
   and people can write when it suits them.
+- **A summary to finish on.** What mattered and who's doing what, on one page
+  to print or share by link. Notes stay in the retro.
 - **Run the room together.** A shared timer, an "I'm done" count, and a
   spotlight that brings everyone to the group being discussed. There's no
   host: anyone can do anything.
@@ -73,7 +75,7 @@ All settings are environment variables. The common ones:
 | `THOUGHTS_DATA_PATH` | `./data` (`/data` in Docker) | Where the database lives |
 | `THOUGHTS_TLS_CERT_PATH`, `THOUGHTS_TLS_KEY_PATH` | unset | Serve HTTPS directly |
 | `THOUGHTS_AUTH` | `name` | Ways to sign in: any of `name`, `ldap`, `oidc`, in order |
-| `THOUGHTS_PUBLIC_URL` | unset | Where people open thoughts; needed for OIDC |
+| `THOUGHTS_PUBLIC_URL` | unset | Where people open thoughts; needed for OIDC, and for link previews |
 | `THOUGHTS_AI_DRIVER` | unset | `anthropic`, `openai`, `openai-compatible` or `copilot` |
 | `THOUGHTS_GIF_API_KEY` | unset | Turns on GIF search ([Klipy](https://klipy.com/developers) by default; `THOUGHTS_GIF_PROVIDER=giphy` for Giphy). Pasting an image link works without it |
 | `THOUGHTS_LOG_FORMAT` | `text` (`json` in Docker) | |

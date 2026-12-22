@@ -42,6 +42,8 @@ type app struct {
 	// tls is whether this process terminates TLS itself, which makes every
 	// cookie Secure regardless of what the request says.
 	tls bool
+	// publicURL is THOUGHTS_PUBLIC_URL, or empty.
+	publicURL string
 }
 
 func Run(ctx context.Context, cfg config.Config, version string) error {
@@ -76,7 +78,7 @@ func Run(ctx context.Context, cfg config.Config, version string) error {
 		slog.Info("ai suggestions on", "driver", model.Name())
 	}
 	closing := make(chan struct{})
-	a := &app{version: version, store: store.New(d), providers: providers, hubs: live.NewHubs(), gifs: gifs, ai: model, v1: v1, tls: cfg.TLS(), closing: closing}
+	a := &app{version: version, store: store.New(d), providers: providers, hubs: live.NewHubs(), gifs: gifs, ai: model, v1: v1, tls: cfg.TLS(), publicURL: cfg.PublicURL, closing: closing}
 
 	srv := &http.Server{
 		Addr:              cfg.Address,
@@ -153,6 +155,10 @@ func (a *app) handler() http.Handler {
 	mux.Handle("GET /api/retros/{id}", a.requireUser(a.getRetro))
 	mux.Handle("GET /api/retros/{id}/socket", a.requireUser(a.socket))
 	mux.Handle("GET /api/retros/{id}/export.md", a.requireUser(a.exportRetro))
+	mux.Handle("GET /api/retros/{id}/summary", a.requireUser(a.summary))
+	mux.Handle("POST /api/retros/{id}/summary/link", a.requireUser(a.shareSummary))
+	mux.Handle("DELETE /api/retros/{id}/summary/link", a.requireUser(a.stopSharingSummary))
+	mux.HandleFunc("GET /api/summaries/{token}", a.sharedSummary)
 	mux.Handle("GET /api/tags", a.requireUser(a.listTags))
 	mux.Handle("GET /api/tags/{tag}", a.requireUser(a.tag))
 	mux.Handle("GET /api/teams", a.requireUser(a.listTeams))
@@ -162,7 +168,7 @@ func (a *app) handler() http.Handler {
 	mux.Handle("POST /api/ai/template", a.requireUser(a.aiTemplate))
 
 	mux.Handle("/api/", http.NotFoundHandler())
-	mux.Handle("/", web.Handler())
+	mux.Handle("/", web.Handler(a.page))
 
 	return recoverer(logRequests(http.NewCrossOriginProtection().Handler(mux)))
 }

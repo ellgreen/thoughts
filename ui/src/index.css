@@ -81,6 +81,19 @@
     color-scheme: dark;
   }
 
+  /* Paper is always light stock. The values are the light theme's above. */
+  @media print {
+    :root:root {
+      --color-paper: white;
+      --color-surface: white;
+      --color-ink: oklch(0.32 0.075 266);
+      --color-ink-soft: oklch(0.48 0.045 264);
+      --blend: multiply;
+      print-color-adjust: exact;
+      color-scheme: light;
+    }
+  }
+
   html {
     font-family: var(--font-sans);
     background: var(--color-paper);
