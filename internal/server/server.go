@@ -14,6 +14,7 @@ import (
 	"github.com/ellgreen/thoughts/internal/auth"
 	"github.com/ellgreen/thoughts/internal/config"
 	"github.com/ellgreen/thoughts/internal/db"
+	"github.com/ellgreen/thoughts/internal/demo"
 	"github.com/ellgreen/thoughts/internal/gif"
 	"github.com/ellgreen/thoughts/internal/live"
 	"github.com/ellgreen/thoughts/internal/store"
@@ -42,6 +43,8 @@ type app struct {
 	// tls is whether this process terminates TLS itself, which makes every
 	// cookie Secure regardless of what the request says.
 	tls bool
+	// demo is nil unless this is a public demo.
+	demo *demo.Demo
 }
 
 func Run(ctx context.Context, cfg config.Config, version string) error {
@@ -50,6 +53,11 @@ func Run(ctx context.Context, cfg config.Config, version string) error {
 		return err
 	}
 	defer func() { _ = d.Close() }()
+	if cfg.Demo {
+		if err := store.New(d).OnlyDemo(ctx); err != nil {
+			return fmt.Errorf("THOUGHTS_DEMO deletes old retros, so it won't start on %s: %w; point THOUGHTS_DATA_PATH at an empty directory", cfg.DatabasePath(), err)
+		}
+	}
 	if err := importV1(ctx, d, cfg.DatabasePath()); err != nil {
 		return err
 	}
@@ -77,6 +85,11 @@ func Run(ctx context.Context, cfg config.Config, version string) error {
 	}
 	closing := make(chan struct{})
 	a := &app{version: version, store: store.New(d), providers: providers, hubs: live.NewHubs(), gifs: gifs, ai: model, v1: v1, tls: cfg.TLS(), closing: closing}
+	if cfg.Demo {
+		a.demo = demo.New(a.store, a.openDemoRoom, demo.Options{Proxies: cfg.DemoProxies, Pace: 1})
+		a.sockets.Go(func() { a.demo.Clean(ctx) })
+		slog.Info("demo mode on: each visitor gets a retro of their own, deleted after an hour")
+	}
 
 	srv := &http.Server{
 		Addr:              cfg.Address,
@@ -139,6 +152,9 @@ func importV1(ctx context.Context, d *sql.DB, path string) error {
 }
 
 func (a *app) handler() http.Handler {
+	if a.demo != nil {
+		return wrap(a.demoRoutes())
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", a.health)
 	mux.HandleFunc("GET /api/auth/providers", a.listProviders)
@@ -164,7 +180,11 @@ func (a *app) handler() http.Handler {
 	mux.Handle("/api/", http.NotFoundHandler())
 	mux.Handle("/", web.Handler())
 
-	return recoverer(logRequests(http.NewCrossOriginProtection().Handler(mux)))
+	return wrap(mux)
+}
+
+func wrap(h http.Handler) http.Handler {
+	return recoverer(logRequests(http.NewCrossOriginProtection().Handler(h)))
 }
 
 func (a *app) health(w http.ResponseWriter, _ *http.Request) {

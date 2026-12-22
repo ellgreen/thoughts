@@ -36,6 +36,11 @@ type Config struct {
 	LDAP      LDAP
 	OIDC      OIDC
 	AI        AI
+	// Demo makes this a public demo that deletes its retros as it goes.
+	Demo bool
+	// DemoProxies is how many reverse proxies are in front of a demo, so its
+	// rate limit can tell visitors apart.
+	DemoProxies int
 }
 
 // AI turns on the AI features. Driver is empty when they're off.
@@ -116,6 +121,16 @@ func Load() (Config, error) {
 	}
 	if cfg.PublicURL, err = publicURL(env("PUBLIC_URL", "")); err != nil {
 		return cfg, err
+	}
+	if cfg.Demo, err = envBool("DEMO", false); err != nil {
+		return cfg, err
+	}
+	if cfg.Demo {
+		cfg.GIFProvider, cfg.GIFAPIKey, cfg.Auth = "", "", []string{"name"}
+		if cfg.DemoProxies, err = strconv.Atoi(env("DEMO_PROXIES", "0")); err != nil || cfg.DemoProxies < 0 {
+			return cfg, fmt.Errorf("THOUGHTS_DEMO_PROXIES: %q should be how many reverse proxies are in front, such as 1", env("DEMO_PROXIES", "0"))
+		}
+		return cfg, nil
 	}
 	if cfg.AI, err = loadAI(); err != nil {
 		return cfg, err

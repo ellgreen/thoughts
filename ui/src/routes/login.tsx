@@ -3,6 +3,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { Button, Form, Input, Label, Text, TextField } from "react-aria-components";
 import { Wordmark } from "@/components/brand";
+import { DemoStart } from "@/components/demo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { button, input } from "@/components/ui";
 import { messageOf } from "@/lib/api";
@@ -34,6 +35,7 @@ function Login() {
   const { data: providers } = useSuspenseQuery(providersQuery);
   const { redirect: to, failed } = Route.useSearch();
   const joining = safeRedirect(to).startsWith("/retros/");
+  const demo = providers.some((p) => p.kind === "demo");
   const several = providers.length > 1;
   const submitLabel = joining ? "Join the retro" : "Sign in";
 
@@ -46,7 +48,7 @@ function Login() {
         </h1>
         <p className="mt-6 max-w-[30ch] text-[22px] leading-snug font-medium">Retros where everyone writes first and reads later.</p>
         <p className="mt-3 max-w-[44ch] text-ink-soft">
-          {joining ? "Someone sent you a retro. Sign in and you'll go straight to it." : "Join a retro from the link someone sent you, or start your own."}
+          {demo ? "Nobody sees your notes until everyone's written theirs." : joining ? "Someone sent you a retro. Sign in and you'll go straight to it." : "Join a retro from the link someone sent you, or start your own."}
         </p>
       </section>
       <div className="flex min-w-[min(100%,280px)] flex-[0_1_400px] flex-col gap-4">
@@ -64,7 +66,9 @@ function Login() {
                 <span className="h-px flex-1 bg-ink-soft/40" />
               </p>
             )}
-            {p.kind === "redirect" ? (
+            {p.kind === "demo" ? (
+              <DemoStart />
+            ) : p.kind === "redirect" ? (
               <a href={`${p.startUrl}?${new URLSearchParams({ redirect: safeRedirect(to) })}`} className={`${button.solid} ${i === 0 ? "min-h-14 text-lg" : ""}`}>
                 Sign in with {p.label}
               </a>

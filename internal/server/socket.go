@@ -139,7 +139,7 @@ func (a *app) run(ctx context.Context, hub *live.Hub, retroID string, u store.Us
 		err = a.suggest(ctx, hub, retroID, in.Args)
 	} else if cmd, ok := commands[in.Name]; !ok {
 		err = unknownCommand(in.Name)
-	} else {
+	} else if err = a.demo.Allow(retroID, in.Name, in.Args); err == nil {
 		ctx, cancel := context.WithTimeout(ctx, commandWait)
 		defer cancel()
 		err = hub.Update(func(v int64) (live.Render, error) {
