@@ -14,7 +14,7 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `cd .. && THOUGHTS_ADDRESS=localhost:${port} THOUGHTS_DATA_PATH="$(mktemp -d)" ./build/thoughts`,
+    command: `cd .. && THOUGHTS_ADDRESS=localhost:${port} THOUGHTS_CHAT_HOSTS=slack:localhost:1 THOUGHTS_DATA_PATH="$(mktemp -d)" ./build/thoughts`,
     port,
     reuseExistingServer: !process.env.CI,
   },

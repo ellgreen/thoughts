@@ -219,11 +219,17 @@ func (a *app) team(w http.ResponseWriter, r *http.Request, _ store.User) {
 		fail(w, r, err)
 		return
 	}
+	chat, err := a.teamChat(r.Context(), t.ID)
+	if err != nil {
+		fail(w, r, err)
+		return
+	}
 	trend := make([]retroMoodResource, 0, len(moods))
 	for _, m := range moods {
 		trend = append(trend, retroMoodResource{RetroID: m.RetroID, Title: m.Title, At: m.At.Format(time.RFC3339), Average: m.Average, Count: m.Count})
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"team": teamResource{ID: t.ID, Slug: t.Slug, Name: t.Name}, "retros": summaries(retros), "openActions": openActions(open), "moods": trend,
+		"team": teamResource{ID: t.ID, Slug: t.Slug, Name: t.Name}, "retros": summaries(retros), "openActions": openActions(open),
+		"moods": trend, "chat": chat,
 	})
 }

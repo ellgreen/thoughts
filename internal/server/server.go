@@ -12,6 +12,7 @@ import (
 
 	"github.com/ellgreen/thoughts/internal/ai"
 	"github.com/ellgreen/thoughts/internal/auth"
+	"github.com/ellgreen/thoughts/internal/chat"
 	"github.com/ellgreen/thoughts/internal/config"
 	"github.com/ellgreen/thoughts/internal/db"
 	"github.com/ellgreen/thoughts/internal/gif"
@@ -32,6 +33,9 @@ type app struct {
 	// ai is nil when no AI driver is configured.
 	ai     ai.Driver
 	aiBusy sync.Map
+	chat   chat.Poster
+	// publicURL is empty when it isn't configured, and posts go without links.
+	publicURL string
 	// v1 recognises cookies v1 issued, and is nil on an install that never
 	// ran v1.
 	v1 *v1import.Sessions
@@ -76,7 +80,11 @@ func Run(ctx context.Context, cfg config.Config, version string) error {
 		slog.Info("ai suggestions on", "driver", model.Name())
 	}
 	closing := make(chan struct{})
-	a := &app{version: version, store: store.New(d), providers: providers, hubs: live.NewHubs(), gifs: gifs, ai: model, v1: v1, tls: cfg.TLS(), closing: closing}
+	a := &app{version: version, store: store.New(d), providers: providers, hubs: live.NewHubs(), gifs: gifs, ai: model, chat: chat.New(cfg.ChatHosts), publicURL: cfg.PublicURL, v1: v1, tls: cfg.TLS(), closing: closing}
+
+	reminding, stopReminding := context.WithCancel(ctx)
+	defer stopReminding()
+	a.sockets.Go(func() { a.remindDaily(reminding) })
 
 	srv := &http.Server{
 		Addr:              cfg.Address,
@@ -158,6 +166,9 @@ func (a *app) handler() http.Handler {
 	mux.Handle("GET /api/teams", a.requireUser(a.listTeams))
 	mux.Handle("POST /api/teams", a.requireUser(a.createTeam))
 	mux.Handle("GET /api/teams/{slug}", a.requireUser(a.team))
+	mux.Handle("PUT /api/teams/{slug}/chat", a.requireUser(a.withTeam(a.setTeamChat)))
+	mux.Handle("DELETE /api/teams/{slug}/chat", a.requireUser(a.withTeam(a.removeTeamChat)))
+	mux.Handle("POST /api/teams/{slug}/chat/test", a.requireUser(a.withTeam(a.testTeamChat)))
 	mux.Handle("GET /api/gifs", a.requireUser(a.searchGIFs))
 	mux.Handle("POST /api/ai/template", a.requireUser(a.aiTemplate))
 

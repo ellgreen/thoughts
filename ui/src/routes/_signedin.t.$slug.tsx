@@ -4,6 +4,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { CreateRetro } from "@/components/create-retro";
 import { MoodTrend } from "@/components/mood-trend";
+import { TeamChat } from "@/components/team-chat";
 import { RetroList } from "@/components/retro-list";
 import { button } from "@/components/ui";
 import { Kbd, useShortcut } from "@/keys/keys";
@@ -73,6 +74,7 @@ function TeamPage() {
       <MoodTrend moods={data.moods} />
 
       {data.retros.length === 0 ? <p className="text-lg">No retros for this team yet. Start the first one.</p> : <RetroList retros={data.retros} />}
+      <TeamChat slug={slug} chat={data.chat} />
       <CreateRetro isOpen={creating} onOpenChange={setCreating} teamId={data.team.id} />
     </main>
   );
