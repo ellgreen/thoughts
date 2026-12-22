@@ -17,12 +17,12 @@ export const Route = createFileRoute("/_signedin")({
 
 function SignedIn() {
   const { data: me } = useSuspenseQuery(meQuery);
-  const onBoard = useLocation({ select: (l) => l.pathname.startsWith("/retros/") });
+  const onBoard = useLocation({ select: (l) => /^\/retros\/[^/]+\/?$/.test(l.pathname) });
 
   return (
     <div className="flex min-h-dvh flex-col gap-8 px-4 py-5 sm:px-6">
       {!onBoard && (
-        <header className="flex flex-wrap items-center justify-between gap-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 print:hidden">
           <Link to="/" aria-label="thoughts, home">
             <Wordmark />
           </Link>
