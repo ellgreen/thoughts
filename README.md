@@ -3,14 +3,17 @@
   <img alt="thoughts" src="docs/brand/logo.png" width="360">
 </picture>
 
-Retros where everyone writes first and reads later.
+Self-hosted retros in one container. Nobody sees your notes until everyone's
+written theirs.
 
-thoughts is a self-hosted retrospective board for teams. Everyone writes on
-their own, nobody can read anyone else's notes until the room moves on, and
-the retro ends with actions that the team's next retro opens with. It's one
-small Docker image with SQLite inside, so there's nothing else to run.
+```bash
+docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/ellgreen/thoughts:2
+```
 
-![A retro being grouped: notes stacked in piles, where the pink and blue inks overlap](docs/screenshots/group.png)
+![A retro in fifteen seconds: hidden notes, the reveal, grouping, voting, and the groups in order of votes](docs/screenshots/clip.gif)
+
+The retro ends with actions, and the team's next one opens with them. SQLite
+is inside the image, so there's nothing else to run.
 
 ## What it does
 
@@ -44,16 +47,16 @@ small Docker image with SQLite inside, so there's nothing else to run.
 
 ## Run it
 
-```bash
-docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/ellgreen/thoughts:2
-```
-
-Then open <http://localhost:3000>. Everything thoughts keeps is in
+Start it with the command at the top, then open <http://localhost:3000>.
+Everything thoughts keeps is in
 `/data/thoughts.sqlite`; back up that file.
 
 Binaries for Linux, macOS and Windows are on the
 [releases page](https://github.com/ellgreen/thoughts/releases) if you'd rather
 not use Docker.
+
+To let strangers try it, [demo mode](docs/demo.md) gives each visitor a sample
+retro of their own with simulated teammates.
 
 ### Upgrading from v1
 
