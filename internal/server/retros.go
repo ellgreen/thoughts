@@ -205,7 +205,13 @@ func (a *app) team(w http.ResponseWriter, r *http.Request, _ store.User) {
 		fail(w, r, err)
 		return
 	}
+	chat, err := a.teamChat(r.Context(), t.ID)
+	if err != nil {
+		fail(w, r, err)
+		return
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"team": teamResource{ID: t.ID, Slug: t.Slug, Name: t.Name}, "retros": summaries(retros), "openActions": openActions(open),
+		"chat": chat,
 	})
 }

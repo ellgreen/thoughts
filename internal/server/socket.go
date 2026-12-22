@@ -110,9 +110,9 @@ func (a *app) socket(w http.ResponseWriter, r *http.Request, u store.User) {
 			}
 			continue
 		}
-		// An AI suggestion can take a minute; run it aside so the person
-		// can carry on working while it does.
-		if in.Name == "ai.suggest" {
+		// These wait on someone else's server; run them aside so the person
+		// can carry on working.
+		if in.Name == "ai.suggest" || in.Name == "actions.post" {
 			a.sockets.Go(func() { deliver(ctx, client, a.run(ctx, hub, retroID, u, in)) })
 			continue
 		}
@@ -137,6 +137,8 @@ func (a *app) run(ctx context.Context, hub *live.Hub, retroID string, u store.Us
 	var err error
 	if in.Name == "ai.suggest" {
 		err = a.suggest(ctx, hub, retroID, in.Args)
+	} else if in.Name == "actions.post" {
+		err = a.postActions(ctx, hub, retroID, in.Args)
 	} else if cmd, ok := commands[in.Name]; !ok {
 		err = unknownCommand(in.Name)
 	} else {

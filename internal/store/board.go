@@ -63,6 +63,7 @@ type Board struct {
 	// Ready is who has said they're done with the current stage.
 	Ready []string
 	Team  *Team
+	Chat  *BoardChat
 	// LastTime is the team's open actions from earlier retros.
 	LastTime []OpenAction
 }
@@ -123,6 +124,9 @@ func (s *Store) Board(ctx context.Context, retroID string) (Board, error) {
 		return b, err
 	}
 	b.Team = &team
+	if b.Chat, err = boardChatIn(ctx, s.db, retroID); err != nil {
+		return b, err
+	}
 	b.LastTime, err = s.openActions(ctx, `r.team_id = ? AND `+earlier("r"), b.Retro.TeamID,
 		stamp(b.Retro.CreatedAt), stamp(b.Retro.CreatedAt), retroID)
 	return b, err

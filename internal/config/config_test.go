@@ -118,3 +118,15 @@ func TestAI(t *testing.T) {
 		t.Fatal("unknown driver accepted")
 	}
 }
+
+func TestChatHosts(t *testing.T) {
+	got, err := chatHosts(" slack:chat.Example.com:8443, teams:*.logic.azure.us ")
+	if err != nil || !slices.Equal(got, []ChatHost{{"slack", "chat.example.com:8443"}, {"teams", "*.logic.azure.us"}}) {
+		t.Fatalf("%v, %v", got, err)
+	}
+	for _, bad := range []string{"chat.example.com", "slack:", "irc:x.example", "slack:https://x.example", "teams:*"} {
+		if _, err := chatHosts(bad); err == nil {
+			t.Errorf("%q was accepted", bad)
+		}
+	}
+}

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/ellgreen/thoughts/internal/auth"
+	"github.com/ellgreen/thoughts/internal/chat"
 	"github.com/ellgreen/thoughts/internal/db"
 	"github.com/ellgreen/thoughts/internal/live"
 	"github.com/ellgreen/thoughts/internal/store"
@@ -26,7 +27,7 @@ func testApp(t *testing.T) *app {
 	if err := db.Migrate(context.Background(), d, migrations.FS); err != nil {
 		t.Fatal(err)
 	}
-	return &app{version: "2.0.0-test", store: store.New(d), providers: []auth.Provider{auth.Name{}}, hubs: live.NewHubs()}
+	return &app{version: "2.0.0-test", store: store.New(d), providers: []auth.Provider{auth.Name{}}, hubs: live.NewHubs(), chat: chat.New(nil)}
 }
 
 func serve(a *app, r *http.Request) *httptest.ResponseRecorder {

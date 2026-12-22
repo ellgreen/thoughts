@@ -22,6 +22,7 @@ type boardResource struct {
 	Ready     []string             `json:"ready"`
 	Spotlight string               `json:"spotlight"`
 	Team      *teamResource        `json:"team"`
+	Chat      *boardChatResource   `json:"chat"`
 	LastTime  []openActionResource `json:"lastTime"`
 }
 
@@ -138,6 +139,9 @@ func project(b store.Board, viewer string, version int64, now time.Time) boardRe
 	}
 	if b.Team != nil {
 		out.Team = &teamResource{ID: b.Team.ID, Slug: b.Team.Slug, Name: b.Team.Name}
+	}
+	if b.Chat != nil {
+		out.Chat = &boardChatResource{Kind: b.Chat.Kind, PostedAt: b.Chat.PostedAt}
 	}
 	for _, a := range b.LastTime {
 		out.LastTime = append(out.LastTime, newOpenActionResource(a))
