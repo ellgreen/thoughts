@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The image link previews show. After changing it, from ui/:
+     pnpm exec playwright screenshot --viewport-size=1200,630 file://$PWD/../docs/brand/preview.html public/preview.png -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Familjen Grotesk";
+    src: url("../../ui/node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2");
+    font-weight: 400 700;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: oklch(0.977 0.004 262);
+    color: oklch(0.32 0.075 266);
+    font: 600 44px/1.2 "Familjen Grotesk";
+  }
+  .words { position: absolute; left: 80px; top: 128px; width: 560px; }
+  .words img { display: block; width: 520px; margin: 0 0 40px -14px; }
+  .pile { position: absolute; left: 676px; top: 84px; isolation: isolate; font-size: 29px; }
+  .note { width: 420px; padding: 32px 30px 58px; border-radius: 20px; mix-blend-mode: multiply; }
+  .note + .note { margin-top: -38px; padding-top: 66px; }
+  .pink { background: oklch(0.915 0.044 0); }
+  .blue { background: oklch(0.915 0.034 252); margin-left: 26px; }
+  .hidden { height: 140px; background-image: radial-gradient(oklch(0.73 0.15 358 / 0.5) 26%, transparent 31%); background-size: 20px 20px; background-repeat: round; }
+  .votes { display: flex; justify-content: flex-end; width: 446px; margin-top: 22px; }
+  .votes i { width: 58px; height: 58px; margin-left: -22px; border-radius: 50%; background: oklch(0.73 0.15 358); mix-blend-mode: multiply; }
+</style>
+<div class="words">
+  <img src="3d/wordmark.png" alt="" />
+  <p>Retros where everyone writes first and reads later.</p>
+</div>
+<div class="pile">
+  <div class="note pink">Shipped on a Friday and nothing broke</div>
+  <div class="note blue">Lost a day re-running CI</div>
+  <div class="note pink hidden"></div>
+  <div class="votes"><i></i><i></i><i></i></div>
+</div>
