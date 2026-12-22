@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -194,9 +195,27 @@ func TestDemoRefusesImagesAndUnlistedCommands(t *testing.T) {
 	if msg := p.do("note.edit", map[string]string{"id": id, "imgUrl": "https://example.com/a.gif"}); !strings.Contains(msg, "Images are off") {
 		t.Fatalf("image: %q", msg)
 	}
-	if msg := p.do("ai.dismiss", map[string]string{"id": "x"}); !strings.Contains(msg, "off in the demo") {
-		t.Fatalf("ai: %q", msg)
+	for _, name := range []string{"ai.dismiss", "ai.suggest", "ai.apply"} {
+		if msg := p.do(name, map[string]string{"id": "x"}); !strings.Contains(msg, "off in the demo") {
+			t.Fatalf("%s: %q", name, msg)
+		}
 	}
+}
+
+func TestAFastVisitorIsSlowedButTeammatesAreNot(t *testing.T) {
+	a := demoApp(t, 0.01)
+	srv := httptest.NewServer(a.handler())
+	defer srv.Close()
+	cookie, me := start(t, a, "203.0.113.1")
+	p := visit(t, srv, cookie, me.Demo.RetroID)
+	slowed := false
+	for i := 0; i < 200 && !slowed; i++ {
+		slowed = strings.Contains(p.do("timer.clear", map[string]any{}), "faster than the demo")
+	}
+	if !slowed {
+		t.Fatal("never slowed")
+	}
+	p.until("teammates carry on", func(b *boardResource) bool { return b.Retro.Stage == store.Group && len(b.Ready) == 3 })
 }
 
 func TestDemoPeopleLeaveWithTheVisitor(t *testing.T) {
@@ -217,6 +236,34 @@ func TestDemoPeopleLeaveWithTheVisitor(t *testing.T) {
 	after, _ := a.store.Board(context.Background(), me.Demo.RetroID)
 	if len(before.Notes) != len(after.Notes) || len(before.Ready) != len(after.Ready) {
 		t.Fatal("simulated people carried on in an empty room")
+	}
+}
+
+func TestDemoWillNotStartOnAV1Database(t *testing.T) {
+	for _, version := range []string{"0.3.0", "1.2.1"} {
+		dir := t.TempDir()
+		path := filepath.Join(dir, "thoughts.sqlite")
+		b, err := os.ReadFile(filepath.Join("..", "v1import", "testdata", version, "thoughts.sqlite"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		cfg := config.Config{Address: "localhost:0", DataPath: dir, DatabaseFile: "thoughts.sqlite", SessionKeyFile: "session.key", Auth: []string{"name"}, Demo: true, ShutdownTimeout: time.Second}
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		if err := Run(ctx, cfg, "test"); err == nil || !strings.Contains(err.Error(), "THOUGHTS_DEMO") {
+			t.Fatalf("%s: Run = %v", version, err)
+		}
+		d, err := db.Open(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if v1, err := db.IsV1(context.Background(), d); err != nil || !v1 {
+			t.Fatalf("%s was converted: %v", version, err)
+		}
+		_ = d.Close()
 	}
 }
 

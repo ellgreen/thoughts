@@ -51,6 +51,7 @@ export function DemoStart() {
 export function DemoLine({ demo }: { demo: Demo }) {
   return (
     <aside
+      data-footer
       aria-label="About this demo"
       className="fixed inset-x-0 bottom-0 z-30 flex h-(--footer) items-center justify-center gap-x-3 border-t border-line bg-paper px-4 text-sm whitespace-nowrap text-ink-soft"
     >

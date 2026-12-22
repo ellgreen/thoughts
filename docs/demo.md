@@ -23,8 +23,8 @@ It's for showing thoughts to strangers. Don't turn it on for a team.
 
 Demo mode deletes retros, so it checks the database first and refuses to start
 if it finds anyone, any retro or any team that demo mode didn't make, or a v1
-database. Give it an empty directory. Nothing in the file is changed when it
-refuses.
+database. Give it an empty directory. When it refuses, it leaves your data as
+it was.
 
 ## Settings
 
@@ -37,8 +37,8 @@ refuses.
 
 - One address can start five demos at once, then one a minute. IPv6 addresses
   are limited by /64.
-- 200 demos at a time. When they're all taken, any that nobody has been in and
-  that are over five minutes old make way.
+- 200 demos at a time. When they're all taken, any that nobody is in and that
+  are over five minutes old make way.
 - Six tabs, and 1,500 changes, for each demo.
 
 The first limit needs the visitor's address. Behind a reverse proxy, every

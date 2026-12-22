@@ -110,6 +110,12 @@ func (a *app) socket(w http.ResponseWriter, r *http.Request, u store.User) {
 			}
 			continue
 		}
+		if err := a.demo.Allow(retroID, in.Name, in.Args); err != nil {
+			if !deliver(ctx, client, encode(frame{Type: "error", Ref: in.Ref, Message: err.Error()})) {
+				return
+			}
+			continue
+		}
 		// An AI suggestion can take a minute; run it aside so the person
 		// can carry on working while it does.
 		if in.Name == "ai.suggest" {
@@ -139,7 +145,7 @@ func (a *app) run(ctx context.Context, hub *live.Hub, retroID string, u store.Us
 		err = a.suggest(ctx, hub, retroID, in.Args)
 	} else if cmd, ok := commands[in.Name]; !ok {
 		err = unknownCommand(in.Name)
-	} else if err = a.demo.Allow(retroID, in.Name, in.Args); err == nil {
+	} else {
 		ctx, cancel := context.WithTimeout(ctx, commandWait)
 		defer cancel()
 		err = hub.Update(func(v int64) (live.Render, error) {

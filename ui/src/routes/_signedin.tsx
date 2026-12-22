@@ -1,5 +1,4 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { CSSProperties } from "react";
 import { createFileRoute, Link, Outlet, redirect, useLocation } from "@tanstack/react-router";
 import { AccountMenu } from "@/components/account-menu";
 import { Wordmark } from "@/components/brand";
@@ -22,7 +21,7 @@ function SignedIn() {
   const onBoard = useLocation({ select: (l) => l.pathname.startsWith("/retros/") });
 
   return (
-    <div className="flex min-h-dvh flex-col gap-8 px-4 py-5 sm:px-6" style={me?.demo && ({ "--footer": "2.25rem" } as CSSProperties)}>
+    <div className="flex min-h-dvh flex-col gap-8 px-4 py-5 sm:px-6">
       {!onBoard && (
         <header className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/" aria-label="thoughts, home">
