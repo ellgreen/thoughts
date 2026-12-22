@@ -4,6 +4,8 @@ import { Sheet } from "@/components/dialog";
 import { IconButton } from "@/components/icon-button";
 import { button, input } from "@/components/ui";
 import { cleanTag, stages, type Stage } from "@/lib/retro";
+import { fromLocalInput, toLocalInput } from "@/lib/start";
+import { StartField } from "@/components/start-field";
 import { TeamPicker } from "@/components/team-picker";
 import { useBoard } from "./context";
 
@@ -65,12 +67,13 @@ export function Settings({ onClose }: { onClose: () => void }) {
   const [unlisted, setUnlisted] = useState(r.unlisted);
   const [tags, setTags] = useState(r.tags.join(", "));
   const [teamId, setTeamId] = useState(r.teamId);
+  const [starts, setStarts] = useState(toLocalInput(r.startsAt));
   const [problem, setProblem] = useState<string | null>(null);
 
   async function save() {
     setProblem(null);
     try {
-      await send("retro.update", { title, maxVotes: Number(maxVotes), unlisted, tags: tags.split(",").map(cleanTag).filter(Boolean), teamId });
+      await send("retro.update", { title, maxVotes: Number(maxVotes), unlisted, tags: tags.split(",").map(cleanTag).filter(Boolean), teamId, startsAt: fromLocalInput(starts) });
       onClose();
     } catch (e) {
       setProblem((e as Error).message);
@@ -98,6 +101,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <Label className="font-bold">Votes per person</Label>
           <Input min={1} max={15} className={`${input} max-w-32`} />
         </TextField>
+        <StartField value={starts} onChange={setStarts} />
         <TeamPicker value={teamId} onChange={setTeamId} />
         <TextField value={tags} onChange={setTags} className="flex flex-col gap-1">
           <Label className="font-bold">Tags, separated by commas</Label>

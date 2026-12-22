@@ -47,6 +47,7 @@ type Retro struct {
 	TeamID    string
 	Timer     Timer
 	Spotlight string
+	StartsAt  *time.Time
 	CreatedAt time.Time
 	Tags      []string
 	Columns   []Column
@@ -76,6 +77,8 @@ type NewRetro struct {
 	Tags     []string
 	Unlisted bool
 	TeamID   string
+	// StartsAt is RFC 3339 in any zone, or empty.
+	StartsAt string
 }
 
 type RetroSettings struct {
@@ -84,6 +87,7 @@ type RetroSettings struct {
 	Unlisted bool
 	Tags     []string
 	TeamID   string
+	StartsAt string
 }
 
 func (s *Store) CreateRetro(ctx context.Context, by string, in NewRetro) (Retro, error) {
@@ -98,14 +102,18 @@ func (s *Store) CreateRetro(ctx context.Context, by string, in NewRetro) (Retro,
 	if err != nil {
 		return Retro{}, err
 	}
+	starts, err := cleanStart(in.StartsAt)
+	if err != nil {
+		return Retro{}, err
+	}
 	now := s.now()
-	r := Retro{ID: newID(now), Title: title, Stage: Reflect, MaxVotes: DefaultVotes, Unlisted: in.Unlisted, TeamID: in.TeamID, CreatedAt: now.UTC().Truncate(time.Second), Tags: tags}
+	r := Retro{ID: newID(now), Title: title, Stage: Reflect, MaxVotes: DefaultVotes, Unlisted: in.Unlisted, TeamID: in.TeamID, StartsAt: starts, CreatedAt: now.UTC().Truncate(time.Second), Tags: tags}
 	err = s.inTx(ctx, func(tx *sql.Tx) error {
 		if err := teamExists(ctx, tx, in.TeamID); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, `INSERT INTO retros (id, title, stage, max_votes, unlisted, team_id, created_by, created_at, updated_at)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, r.ID, r.Title, r.Stage, r.MaxVotes, r.Unlisted, nullable(in.TeamID), by, stamp(now), stamp(now)); err != nil {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO retros (id, title, stage, max_votes, unlisted, team_id, starts_at, created_by, created_at, updated_at)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, r.ID, r.Title, r.Stage, r.MaxVotes, r.Unlisted, nullable(in.TeamID), stampOrNull(starts), by, stamp(now), stamp(now)); err != nil {
 			return err
 		}
 		for i, c := range in.Columns {
@@ -136,13 +144,13 @@ type querier interface {
 }
 
 const retroFields = `r.id, r.title, r.stage, r.max_votes, r.unlisted, r.recap, COALESCE(r.team_id, ''), r.timer_ends_at, r.timer_left,
-	COALESCE(r.spotlight_group_id, ''), r.created_at`
+	COALESCE(r.spotlight_group_id, ''), r.starts_at, r.created_at`
 
 func scanRetro(row interface{ Scan(...any) error }, r *Retro, extra ...any) error {
 	var created string
-	var ends sql.NullString
+	var ends, starts sql.NullString
 	var left sql.NullInt64
-	dst := append([]any{&r.ID, &r.Title, &r.Stage, &r.MaxVotes, &r.Unlisted, &r.Recap, &r.TeamID, &ends, &left, &r.Spotlight, &created}, extra...)
+	dst := append([]any{&r.ID, &r.Title, &r.Stage, &r.MaxVotes, &r.Unlisted, &r.Recap, &r.TeamID, &ends, &left, &r.Spotlight, &starts, &created}, extra...)
 	if err := row.Scan(dst...); err != nil {
 		return err
 	}
@@ -158,6 +166,13 @@ func scanRetro(row interface{ Scan(...any) error }, r *Retro, extra ...any) erro
 		r.Timer.EndsAt = &t
 	}
 	r.Timer.Left = int(left.Int64)
+	if starts.Valid {
+		t, err := parseStamp(starts.String)
+		if err != nil {
+			return err
+		}
+		r.StartsAt = &t
+	}
 	return nil
 }
 
@@ -223,12 +238,16 @@ func (s *Store) UpdateRetro(ctx context.Context, id string, in RetroSettings) er
 	if err != nil {
 		return err
 	}
+	starts, err := cleanStart(in.StartsAt)
+	if err != nil {
+		return err
+	}
 	return s.inTx(ctx, func(tx *sql.Tx) error {
 		if err := teamExists(ctx, tx, in.TeamID); err != nil {
 			return err
 		}
-		res, err := tx.ExecContext(ctx, `UPDATE retros SET title = ?, max_votes = ?, unlisted = ?, team_id = ?, updated_at = ? WHERE id = ?`,
-			title, in.MaxVotes, in.Unlisted, nullable(in.TeamID), stamp(s.now()), id)
+		res, err := tx.ExecContext(ctx, `UPDATE retros SET title = ?, max_votes = ?, unlisted = ?, team_id = ?, starts_at = ?, updated_at = ? WHERE id = ?`,
+			title, in.MaxVotes, in.Unlisted, nullable(in.TeamID), stampOrNull(starts), stamp(s.now()), id)
 		if err != nil {
 			return err
 		}
@@ -409,6 +428,18 @@ func replaceTags(ctx context.Context, tx *sql.Tx, retroID string, tags []string)
 		}
 	}
 	return nil
+}
+
+func cleanStart(s string) (*time.Time, error) {
+	if s == "" {
+		return nil, nil
+	}
+	t, err := parseStamp(s)
+	if err != nil {
+		return nil, Problem("That start time isn't a date and time. Pick another, or clear it.")
+	}
+	t = t.UTC().Truncate(time.Second)
+	return &t, nil
 }
 
 func cleanColumn(in ColumnInput) (Column, error) {

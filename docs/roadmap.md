@@ -91,6 +91,10 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 
 - [x] Softer inks, a radius scale, one float shadow, calmer motion (`design.md`)
 
+## M10: Before, after and around the meeting
+
+- [x] A start time, and writing before the meeting
+
 ## Later
 
 - Check-in and check-out moods, with a trend per team

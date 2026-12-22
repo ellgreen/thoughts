@@ -52,6 +52,7 @@ type retroResource struct {
 	Columns   []columnResource `json:"columns"`
 	Recap     string           `json:"recap"`
 	TeamID    string           `json:"teamId"`
+	StartsAt  string           `json:"startsAt"`
 	CreatedAt string           `json:"createdAt"`
 }
 
@@ -107,6 +108,9 @@ type actionResource struct {
 func newRetroResource(r store.Retro) retroResource {
 	res := retroResource{ID: r.ID, Title: r.Title, Stage: r.Stage, MaxVotes: r.MaxVotes, Unlisted: r.Unlisted, Tags: r.Tags,
 		Columns: []columnResource{}, Recap: r.Recap, TeamID: r.TeamID, CreatedAt: r.CreatedAt.Format(time.RFC3339)}
+	if r.StartsAt != nil {
+		res.StartsAt = r.StartsAt.Format(time.RFC3339)
+	}
 	if res.Tags == nil {
 		res.Tags = []string{}
 	}

@@ -81,6 +81,13 @@ func stamp(t time.Time) string {
 	return t.UTC().Format(time.RFC3339)
 }
 
+func stampOrNull(t *time.Time) any {
+	if t == nil {
+		return nil
+	}
+	return stamp(*t)
+}
+
 func parseStamp(s string) (time.Time, error) {
 	return time.Parse(time.RFC3339, s)
 }
