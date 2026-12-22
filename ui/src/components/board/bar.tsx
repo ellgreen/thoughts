@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Button, Menu, MenuItem, MenuTrigger, Popover, Tooltip, TooltipTrigger, type Key } from "react-aria-components";
 import { useSignOut } from "@/components/account-menu";
@@ -9,7 +9,7 @@ import { Icon } from "@/components/icons";
 import { move, pass, thud } from "@/components/motion";
 import { popover } from "@/components/menu";
 import { button, initials } from "@/components/ui";
-import { Kbd, useShortcuts } from "@/keys/keys";
+import { Kbd, useShortcut, useShortcuts } from "@/keys/keys";
 import { stages, type Stage } from "@/lib/retro";
 import type { Status } from "@/lib/socket";
 import { setTheme, useShowing } from "@/lib/theme";
@@ -64,6 +64,7 @@ export function Bar({ status, onSettings, onStage }: Props) {
             <span aria-hidden="true" className="absolute bottom-0 left-0 h-1 bg-pink transition-[width] duration-200" style={{ width: `${people.length ? (ready / people.length) * 100 : 0}%` }} />
           </Button>
         )}
+        {r.stage === "discuss" && <WrapUp />}
       </div>
 
       <div className="order-2 flex items-center gap-1 lg:order-3">
@@ -73,6 +74,17 @@ export function Bar({ status, onSettings, onStage }: Props) {
       </div>
       <StageBand />
     </header>
+  );
+}
+
+function WrapUp() {
+  const retroId = useBoard().board.retro.id;
+  const navigate = useNavigate();
+  useShortcut({ id: "wrap-up", keys: "", label: "Wrap up with a summary", section: "Discuss", run: () => navigate({ to: "/retros/$retroId/summary", params: { retroId } }) });
+  return (
+    <Link to="/retros/$retroId/summary" params={{ retroId }} preload={false} className={`${button.line} text-sm whitespace-nowrap`}>
+      Wrap up
+    </Link>
   );
 }
 

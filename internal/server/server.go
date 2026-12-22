@@ -34,7 +34,7 @@ type app struct {
 	ai     ai.Driver
 	aiBusy sync.Map
 	chat   chat.Poster
-	// publicURL is empty when it isn't configured, and posts go without links.
+	// publicURL is THOUGHTS_PUBLIC_URL, or empty; posts then go without links.
 	publicURL string
 	// v1 recognises cookies v1 issued, and is nil on an install that never
 	// ran v1.
@@ -161,6 +161,10 @@ func (a *app) handler() http.Handler {
 	mux.Handle("GET /api/retros/{id}", a.requireUser(a.getRetro))
 	mux.Handle("GET /api/retros/{id}/socket", a.requireUser(a.socket))
 	mux.Handle("GET /api/retros/{id}/export.md", a.requireUser(a.exportRetro))
+	mux.Handle("GET /api/retros/{id}/summary", a.requireUser(a.summary))
+	mux.Handle("POST /api/retros/{id}/summary/link", a.requireUser(a.shareSummary))
+	mux.Handle("DELETE /api/retros/{id}/summary/link", a.requireUser(a.stopSharingSummary))
+	mux.HandleFunc("GET /api/summaries/{token}", a.sharedSummary)
 	mux.Handle("GET /api/tags", a.requireUser(a.listTags))
 	mux.Handle("GET /api/tags/{tag}", a.requireUser(a.tag))
 	mux.Handle("GET /api/teams", a.requireUser(a.listTeams))
@@ -173,7 +177,7 @@ func (a *app) handler() http.Handler {
 	mux.Handle("POST /api/ai/template", a.requireUser(a.aiTemplate))
 
 	mux.Handle("/api/", http.NotFoundHandler())
-	mux.Handle("/", web.Handler())
+	mux.Handle("/", web.Handler(a.page))
 
 	return recoverer(logRequests(http.NewCrossOriginProtection().Handler(mux)))
 }

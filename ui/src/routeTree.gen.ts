@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignedinRouteImport } from './routes/_signedin'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SignedinIndexRouteImport } from './routes/_signedin.index'
+import { Route as STokenRouteImport } from './routes/s.$token'
 import { Route as SignedinRetrosRetroIdRouteImport } from './routes/_signedin.retros.$retroId'
 import { Route as SignedinTSlugRouteImport } from './routes/_signedin.t.$slug'
 import { Route as SignedinTagsTagRouteImport } from './routes/_signedin.tags.$tag'
+import { Route as SignedinRetrosRetroIdSummaryRouteImport } from './routes/_signedin.retros.$retroId_.summary'
 
 const SignedinRoute = SignedinRouteImport.update({
   id: '/_signedin',
@@ -29,6 +31,11 @@ const SignedinIndexRoute = SignedinIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SignedinRoute,
+} as any)
+const STokenRoute = STokenRouteImport.update({
+  id: '/s/$token',
+  path: '/s/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SignedinRetrosRetroIdRoute = SignedinRetrosRetroIdRouteImport.update({
   id: '/retros/$retroId',
@@ -45,48 +52,77 @@ const SignedinTagsTagRoute = SignedinTagsTagRouteImport.update({
   path: '/tags/$tag',
   getParentRoute: () => SignedinRoute,
 } as any)
+const SignedinRetrosRetroIdSummaryRoute =
+  SignedinRetrosRetroIdSummaryRouteImport.update({
+    id: '/retros/$retroId_/summary',
+    path: '/retros/$retroId/summary',
+    getParentRoute: () => SignedinRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedinIndexRoute
   '/login': typeof LoginRoute
+  '/s/$token': typeof STokenRoute
   '/retros/$retroId': typeof SignedinRetrosRetroIdRoute
   '/t/$slug': typeof SignedinTSlugRoute
   '/tags/$tag': typeof SignedinTagsTagRoute
+  '/retros/$retroId/summary': typeof SignedinRetrosRetroIdSummaryRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/s/$token': typeof STokenRoute
   '/': typeof SignedinIndexRoute
   '/retros/$retroId': typeof SignedinRetrosRetroIdRoute
   '/t/$slug': typeof SignedinTSlugRoute
   '/tags/$tag': typeof SignedinTagsTagRoute
+  '/retros/$retroId/summary': typeof SignedinRetrosRetroIdSummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_signedin': typeof SignedinRouteWithChildren
   '/login': typeof LoginRoute
+  '/s/$token': typeof STokenRoute
   '/_signedin/': typeof SignedinIndexRoute
   '/_signedin/retros/$retroId': typeof SignedinRetrosRetroIdRoute
   '/_signedin/t/$slug': typeof SignedinTSlugRoute
   '/_signedin/tags/$tag': typeof SignedinTagsTagRoute
+  '/_signedin/retros/$retroId_/summary': typeof SignedinRetrosRetroIdSummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/retros/$retroId' | '/t/$slug' | '/tags/$tag'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/s/$token'
+    | '/retros/$retroId'
+    | '/t/$slug'
+    | '/tags/$tag'
+    | '/retros/$retroId/summary'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/' | '/retros/$retroId' | '/t/$slug' | '/tags/$tag'
+  to:
+    | '/login'
+    | '/s/$token'
+    | '/'
+    | '/retros/$retroId'
+    | '/t/$slug'
+    | '/tags/$tag'
+    | '/retros/$retroId/summary'
   id:
     | '__root__'
     | '/_signedin'
     | '/login'
+    | '/s/$token'
     | '/_signedin/'
     | '/_signedin/retros/$retroId'
     | '/_signedin/t/$slug'
     | '/_signedin/tags/$tag'
+    | '/_signedin/retros/$retroId_/summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   SignedinRoute: typeof SignedinRouteWithChildren
   LoginRoute: typeof LoginRoute
+  STokenRoute: typeof STokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -112,6 +148,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedinIndexRouteImport
       parentRoute: typeof SignedinRoute
     }
+    '/s/$token': {
+      id: '/s/$token'
+      path: '/s/$token'
+      fullPath: '/s/$token'
+      preLoaderRoute: typeof STokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_signedin/retros/$retroId': {
       id: '/_signedin/retros/$retroId'
       path: '/retros/$retroId'
@@ -133,6 +176,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedinTagsTagRouteImport
       parentRoute: typeof SignedinRoute
     }
+    '/_signedin/retros/$retroId_/summary': {
+      id: '/_signedin/retros/$retroId_/summary'
+      path: '/retros/$retroId/summary'
+      fullPath: '/retros/$retroId/summary'
+      preLoaderRoute: typeof SignedinRetrosRetroIdSummaryRouteImport
+      parentRoute: typeof SignedinRoute
+    }
   }
 }
 
@@ -141,6 +191,7 @@ interface SignedinRouteChildren {
   SignedinRetrosRetroIdRoute: typeof SignedinRetrosRetroIdRoute
   SignedinTSlugRoute: typeof SignedinTSlugRoute
   SignedinTagsTagRoute: typeof SignedinTagsTagRoute
+  SignedinRetrosRetroIdSummaryRoute: typeof SignedinRetrosRetroIdSummaryRoute
 }
 
 const SignedinRouteChildren: SignedinRouteChildren = {
@@ -148,6 +199,7 @@ const SignedinRouteChildren: SignedinRouteChildren = {
   SignedinRetrosRetroIdRoute: SignedinRetrosRetroIdRoute,
   SignedinTSlugRoute: SignedinTSlugRoute,
   SignedinTagsTagRoute: SignedinTagsTagRoute,
+  SignedinRetrosRetroIdSummaryRoute: SignedinRetrosRetroIdSummaryRoute,
 }
 
 const SignedinRouteWithChildren = SignedinRoute._addFileChildren(
@@ -157,6 +209,7 @@ const SignedinRouteWithChildren = SignedinRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   SignedinRoute: SignedinRouteWithChildren,
   LoginRoute: LoginRoute,
+  STokenRoute: STokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
