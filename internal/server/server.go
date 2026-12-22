@@ -153,6 +153,7 @@ func (a *app) handler() http.Handler {
 	mux.Handle("GET /api/retros/{id}", a.requireUser(a.getRetro))
 	mux.Handle("GET /api/retros/{id}/socket", a.requireUser(a.socket))
 	mux.Handle("GET /api/retros/{id}/export.md", a.requireUser(a.exportRetro))
+	mux.Handle("GET /api/retros/{id}/came-up", a.requireUser(a.cameUp))
 	mux.Handle("GET /api/tags", a.requireUser(a.listTags))
 	mux.Handle("GET /api/tags/{tag}", a.requireUser(a.tag))
 	mux.Handle("GET /api/teams", a.requireUser(a.listTeams))
