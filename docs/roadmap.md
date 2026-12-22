@@ -100,6 +100,7 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 - [x] Link previews
 - [x] "This came up before" while discussing
 - [x] Demo mode, off by default (`demo.md`)
+- [x] A clip at the top of the README
 - [ ] Post to a real Slack and a real Teams channel (needs Ellis); so far only
       checked against a fake webhook
 
