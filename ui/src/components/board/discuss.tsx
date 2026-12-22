@@ -13,6 +13,7 @@ import { Pile, Stamps } from "./columns";
 import { useBoard } from "./context";
 import { DockSlot } from "./dock";
 import { inkFor } from "./note";
+import { PostActions } from "./post-actions";
 
 // WIDE is Tailwind's lg breakpoint, where the actions panel sits beside the
 // groups instead of in a sheet.
@@ -244,6 +245,7 @@ function Actions({ bare }: { bare?: boolean }) {
           <ul className="flex flex-col">{done.map(row)}</ul>
         </details>
       )}
+      {board.chat && open.length > 0 && <PostActions chat={board.chat} />}
     </>
   );
 

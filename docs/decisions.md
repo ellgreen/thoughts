@@ -125,3 +125,17 @@ reconnect or a skewed laptop clock still shows everyone the same time.
 
 Unstyled, accessible primitives with keyboard drag and drop built in, styled
 from scratch for the zine design. Rules out shadcn's look and lucide icons.
+
+## 2026-12-22: one webhook per team for Slack and Teams
+
+Posting uses incoming webhooks, not apps with OAuth: a self-hosted install has
+no public address to register, and a webhook can only write to one channel.
+Rules out reading replies or messaging people directly.
+
+- The webhook URL is a secret stored as it is, the one exception to "secrets
+  are stored hashed": it has to be sent. It is never returned or logged.
+- Anyone signed in can set it, so hosts are allowlisted, HTTPS only, with no
+  redirects. `THOUGHTS_CHAT_HOSTS` adds more.
+- There's no "ended" stage, so posting is a button and never automatic.
+- A post is recorded before it is sent. For reminders that means at most once:
+  a crash or a failed send loses one rather than repeating it.
