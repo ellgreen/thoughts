@@ -7,6 +7,7 @@ import { SummaryPage } from "@/components/summary";
 import { useToast } from "@/components/toast";
 import { button, input } from "@/components/ui";
 import { ApiError, messageOf } from "@/lib/api";
+import { meQuery } from "@/lib/session";
 import { shareSummary, stopSharing, summaryQuery, type RoomSummary } from "@/lib/summary";
 
 export const Route = createFileRoute("/_signedin/retros/$retroId_/summary")({
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_signedin/retros/$retroId_/summary")({
 function RetroSummary() {
   const { retroId } = Route.useParams();
   const { data } = useSuspenseQuery(summaryQuery(retroId));
+  const { data: me } = useSuspenseQuery(meQuery);
   const [sharing, setSharing] = useState(false);
 
   return (
@@ -36,9 +38,11 @@ function RetroSummary() {
           <Button onPress={() => window.print()} className={button.quiet}>
             Print
           </Button>
-          <Button onPress={() => setSharing(true)} className={button.line}>
-            Share
-          </Button>
+          {!me?.demo && (
+            <Button onPress={() => setSharing(true)} className={button.line}>
+              Share
+            </Button>
+          )}
         </div>
       </div>
       <SummaryPage summary={data} />

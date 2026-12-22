@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { CreateRetro } from "@/components/create-retro";
 import { RetroList } from "@/components/retro-list";
@@ -8,8 +8,13 @@ import { button } from "@/components/ui";
 import { Kbd, useShortcut } from "@/keys/keys";
 import { retrosQuery, teamsQuery } from "@/lib/retro";
 import { Teams } from "@/components/teams";
+import { meQuery } from "@/lib/session";
 
 export const Route = createFileRoute("/_signedin/")({
+  beforeLoad: async ({ context }) => {
+    const me = await context.queryClient.ensureQueryData(meQuery);
+    if (me?.demo) throw redirect({ to: "/retros/$retroId", params: { retroId: me.demo.retroId } });
+  },
   loader: ({ context }) =>
     Promise.all([context.queryClient.ensureQueryData(retrosQuery), context.queryClient.ensureQueryData(teamsQuery)]),
   component: Home,

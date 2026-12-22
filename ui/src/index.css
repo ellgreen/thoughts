@@ -138,6 +138,10 @@
   }
 }
 
+:root:has([data-footer]) {
+  --footer: 2.25rem;
+}
+
 @utility overprint {
   mix-blend-mode: var(--blend);
 }

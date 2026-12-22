@@ -99,9 +99,11 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 - [x] A summary to wrap up with, which can be shared by link
 - [x] Link previews
 - [x] "This came up before" while discussing
+- [x] Demo mode, off by default (`demo.md`)
 - [ ] Post to a real Slack and a real Teams channel (needs Ellis); so far only
       checked against a fake webhook
 
 ## Later
 
+- Host the demo and link it from the README
 - Check-in and check-out moods, with a trend per team
