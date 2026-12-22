@@ -76,8 +76,13 @@ export type Board = {
   ready: string[];
   spotlight: string;
   team: Team | null;
+  // chat is where the team's actions can be posted, when it's connected.
+  chat: { kind: ChatKind; postedAt?: string } | null;
   lastTime: OpenAction[];
 };
+
+export type ChatKind = "slack" | "teams";
+export const chatName = (kind: ChatKind) => (kind === "teams" ? "Teams" : "Slack");
 
 export type Team = { id: string; slug: string; name: string };
 export type TeamSummary = Team & { retros: number; openActions: number };
@@ -90,7 +95,10 @@ export const teamsQuery = queryOptions({
 export const teamQuery = (slug: string) =>
   queryOptions({
     queryKey: ["team", slug],
-    queryFn: () => api<{ team: Team; retros: RetroSummary[]; openActions: OpenAction[] }>(`/api/teams/${encodeURIComponent(slug)}`),
+    queryFn: () =>
+      api<{ team: Team; retros: RetroSummary[]; openActions: OpenAction[]; chat: { kind: ChatKind } | null }>(
+        `/api/teams/${encodeURIComponent(slug)}`,
+      ),
   });
 
 export const createTeam = (name: string, fromTag?: string) => api<Team>("/api/teams", { method: "POST", body: { name, fromTag } });

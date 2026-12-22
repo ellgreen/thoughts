@@ -36,6 +36,15 @@ type Config struct {
 	LDAP      LDAP
 	OIDC      OIDC
 	AI        AI
+	// ChatHosts are webhook hosts to allow besides Slack's and Teams' own.
+	ChatHosts []ChatHost
+}
+
+// ChatHost is a host, or *.example.com, that takes messages in Slack's or
+// Teams' format.
+type ChatHost struct {
+	Kind string
+	Host string
 }
 
 // AI turns on the AI features. Driver is empty when they're off.
@@ -118,6 +127,9 @@ func Load() (Config, error) {
 		return cfg, err
 	}
 	if cfg.AI, err = loadAI(); err != nil {
+		return cfg, err
+	}
+	if cfg.ChatHosts, err = chatHosts(env("CHAT_HOSTS", "")); err != nil {
 		return cfg, err
 	}
 	if slices.Contains(cfg.Auth, "ldap") {
@@ -230,6 +242,22 @@ func publicURL(v string) (string, error) {
 		return "", fmt.Errorf("THOUGHTS_PUBLIC_URL: %q should look like https://thoughts.example.com", v)
 	}
 	return strings.TrimRight(v, "/"), nil
+}
+
+func chatHosts(v string) ([]ChatHost, error) {
+	var out []ChatHost
+	for entry := range strings.SplitSeq(v, ",") {
+		entry = strings.ToLower(strings.TrimSpace(entry))
+		if entry == "" {
+			continue
+		}
+		kind, host, _ := strings.Cut(entry, ":")
+		if (kind != "slack" && kind != "teams") || host == "" || host == "*" || host == "*." || strings.ContainsAny(host, "/@ ") {
+			return nil, fmt.Errorf("THOUGHTS_CHAT_HOSTS: %q should look like slack:chat.example.com or teams:*.example.com", entry)
+		}
+		out = append(out, ChatHost{Kind: kind, Host: host})
+	}
+	return out, nil
 }
 
 func (c Config) DatabasePath() string {

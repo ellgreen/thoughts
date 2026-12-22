@@ -94,9 +94,13 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 ## M10: Before, after and around the meeting
 
 - [x] A start time, and writing before the meeting
+- [x] Slack and Teams: post what the room decided, remind before it's due
+      (`chat.md`)
 - [x] A summary to wrap up with, which can be shared by link
 - [x] Link previews
 - [x] "This came up before" while discussing
+- [ ] Post to a real Slack and a real Teams channel (needs Ellis); so far only
+      checked against a fake webhook
 
 ## Later
 
