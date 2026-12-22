@@ -24,6 +24,8 @@ small Docker image with SQLite inside, so there's nothing else to run.
   last one left unfinished: tick it off, carry it over or drop it.
 - **Start before the meeting.** Give a retro a start time and share the link,
   and people can write when it suits them.
+- **Remember what came up.** While discussing, a group says when the team's
+  earlier retros had the same theme, and what was done about it.
 - **A summary to finish on.** What mattered and who's doing what, on one page
   to print or share by link. Notes stay in the retro.
 - **Run the room together.** A shared timer, an "I'm done" count, and a

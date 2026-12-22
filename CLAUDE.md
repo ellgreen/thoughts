@@ -49,6 +49,7 @@ internal/
   store/            every query; rules and permission checks live here
   auth/             sign-in drivers behind one Provider interface
   live/             one hub per open retro: serialises changes, fans out frames
+  themes/           decides whether two groups are about the same thing, without AI
   gif/              GIF search behind a provider (Klipy, Giphy), ported from v1
   ai/               AI drivers (anthropic, openai, openai-compatible, copilot)
                     and the features built on them; see docs/ai.md
