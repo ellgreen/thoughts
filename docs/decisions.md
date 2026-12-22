@@ -157,3 +157,13 @@ An earlier retro counts once it is in Discuss. Unlisted ones are left out
 altogether, count included: "third time" beside one link would give the other
 away. Old notes and authors are never sent, only the retro's title and date
 and the actions that match the group, without who had them.
+
+## 2026-12-22: demo mode is a separate list of routes, and knows its own retros
+
+`THOUGHTS_DEMO` serves its own short list of routes and commands rather than
+the usual ones with some removed, so a new feature is off in a public demo
+until someone adds it. A demo retro is one created by a simulated host, who
+never has a session, so nothing a real person makes can match what the
+hourly clean-up deletes, and demo mode refuses to start on a database holding
+anything else. Simulated people go through the hub and the same commands as
+everyone else. Rules out a shared demo retro wiped on a timer.

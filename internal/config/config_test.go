@@ -130,3 +130,18 @@ func TestChatHosts(t *testing.T) {
 		}
 	}
 }
+
+func TestDemoTurnsEverythingElseOff(t *testing.T) {
+	t.Setenv("THOUGHTS_DEMO", "true")
+	t.Setenv("THOUGHTS_DEMO_PROXIES", "1")
+	t.Setenv("THOUGHTS_GIF_API_KEY", "key")
+	t.Setenv("THOUGHTS_OPENAI_API_KEY", "key")
+	cfg, err := Load()
+	if err != nil || !cfg.Demo || cfg.DemoProxies != 1 || cfg.GIFAPIKey != "" || cfg.AI.Driver != "" {
+		t.Fatalf("cfg = %+v, %v", cfg, err)
+	}
+	t.Setenv("THOUGHTS_DEMO_PROXIES", "lots")
+	if _, err := Load(); err == nil {
+		t.Fatal("accepted a proxy count that isn't a number")
+	}
+}

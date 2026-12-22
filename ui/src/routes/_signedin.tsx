@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect, useLocation } from "@tanstack/react-router";
 import { AccountMenu } from "@/components/account-menu";
 import { Wordmark } from "@/components/brand";
+import { DemoLine } from "@/components/demo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { KeyboardLayer } from "@/keys/layer";
 import { meQuery } from "@/lib/session";
@@ -34,6 +35,7 @@ function SignedIn() {
       )}
       <Outlet />
       <KeyboardLayer />
+      {me?.demo && <DemoLine demo={me.demo} />}
     </div>
   );
 }

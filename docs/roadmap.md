@@ -91,6 +91,20 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 
 - [x] Softer inks, a radius scale, one float shadow, calmer motion (`design.md`)
 
+## M10: Before, after and around the meeting
+
+- [x] A start time, and writing before the meeting
+- [x] A check-in mood, with a trend per team
+- [x] Slack and Teams: post what the room decided, remind before it's due
+      (`chat.md`)
+- [x] A summary to wrap up with, which can be shared by link
+- [x] Link previews
+- [x] "This came up before" while discussing
+- [x] Demo mode (`demo.md`) and a clip in the README
+- [ ] Post to a real Slack and a real Teams channel (needs Ellis); so far only
+      checked against a fake webhook
+- [ ] Host the demo and link it from the README (needs Ellis)
+
 ## Later
 
-- Check-in and check-out moods, with a trend per team
+- A check-out mood

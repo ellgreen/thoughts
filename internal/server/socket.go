@@ -110,6 +110,12 @@ func (a *app) socket(w http.ResponseWriter, r *http.Request, u store.User) {
 			}
 			continue
 		}
+		if err := a.demo.Allow(retroID, in.Name, in.Args); err != nil {
+			if !deliver(ctx, client, encode(frame{Type: "error", Ref: in.Ref, Message: err.Error()})) {
+				return
+			}
+			continue
+		}
 		// These wait on someone else's server; run them aside so the person
 		// can carry on working.
 		if in.Name == "ai.suggest" || in.Name == "actions.post" {

@@ -3,14 +3,17 @@
   <img alt="thoughts" src="docs/brand/logo.png" width="360">
 </picture>
 
-Retros where everyone writes first and reads later.
+Self-hosted retros in one container. Nobody sees your notes until everyone's
+written theirs.
 
-thoughts is a self-hosted retrospective board for teams. Everyone writes on
-their own, nobody can read anyone else's notes until the room moves on, and
-the retro ends with actions that the team's next retro opens with. It's one
-small Docker image with SQLite inside, so there's nothing else to run.
+```bash
+docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/ellgreen/thoughts:2
+```
 
-![A retro being grouped: notes stacked in piles, where the pink and blue inks overlap](docs/screenshots/group.png)
+![A retro in fifteen seconds: hidden notes, the reveal, grouping, voting, and the groups in order of votes](docs/screenshots/clip.gif)
+
+The retro ends with actions, and the team's next one opens with them. SQLite
+is inside the image, so there's nothing else to run.
 
 ## What it does
 
@@ -21,7 +24,15 @@ small Docker image with SQLite inside, so there's nothing else to run.
   at the top holds what the room shares; a dock at the bottom holds what's
   yours.
 - **Actions that don't get lost.** A team's next retro opens with what the
-  last one left unfinished: tick it off, carry it over or drop it.
+  last one left unfinished: tick it off, carry it over or drop it. They can
+  be posted to Slack or Teams, with a reminder the day before they're due.
+- **Start before the meeting.** Give a retro a start time and share the link,
+  and people can write when it suits them. A one-click check-in shows how the
+  team is feeling, as an average only.
+- **Remember what came up.** While discussing, a group says when the team's
+  earlier retros had the same theme, and what was done about it.
+- **A summary to finish on.** What mattered and who's doing what, on one page
+  to print or share by link. Notes stay in the retro.
 - **Run the room together.** A shared timer, an "I'm done" count, and a
   spotlight that brings everyone to the group being discussed. There's no
   host: anyone can do anything.
@@ -44,16 +55,16 @@ small Docker image with SQLite inside, so there's nothing else to run.
 
 ## Run it
 
-```bash
-docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/ellgreen/thoughts:2
-```
-
-Then open <http://localhost:3000>. Everything thoughts keeps is in
+Start it with the command at the top, then open <http://localhost:3000>.
+Everything thoughts keeps is in
 `/data/thoughts.sqlite`; back up that file.
 
 Binaries for Linux, macOS and Windows are on the
 [releases page](https://github.com/ellgreen/thoughts/releases) if you'd rather
 not use Docker.
+
+To let strangers try it, [demo mode](docs/demo.md) gives each visitor a sample
+retro of their own with simulated teammates.
 
 ### Upgrading from v1
 
@@ -71,13 +82,14 @@ All settings are environment variables. The common ones:
 | `THOUGHTS_DATA_PATH` | `./data` (`/data` in Docker) | Where the database lives |
 | `THOUGHTS_TLS_CERT_PATH`, `THOUGHTS_TLS_KEY_PATH` | unset | Serve HTTPS directly |
 | `THOUGHTS_AUTH` | `name` | Ways to sign in: any of `name`, `ldap`, `oidc`, in order |
-| `THOUGHTS_PUBLIC_URL` | unset | Where people open thoughts; needed for OIDC |
+| `THOUGHTS_PUBLIC_URL` | unset | Where people open thoughts; needed for OIDC, and for links in Slack, Teams and link previews |
 | `THOUGHTS_AI_DRIVER` | unset | `anthropic`, `openai`, `openai-compatible` or `copilot` |
 | `THOUGHTS_GIF_API_KEY` | unset | Turns on GIF search ([Klipy](https://klipy.com/developers) by default; `THOUGHTS_GIF_PROVIDER=giphy` for Giphy). Pasting an image link works without it |
 | `THOUGHTS_LOG_FORMAT` | `text` (`json` in Docker) | |
 
-More in [docs/sign-in.md](docs/sign-in.md) (LDAP, OIDC) and
-[docs/ai.md](docs/ai.md) (AI drivers and what the model sees).
+More in [docs/sign-in.md](docs/sign-in.md) (LDAP, OIDC),
+[docs/ai.md](docs/ai.md) (AI drivers and what the model sees) and
+[docs/chat.md](docs/chat.md) (Slack and Teams).
 
 ## Develop
 
