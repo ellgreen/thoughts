@@ -104,7 +104,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <Input className={input} />
         </TextField>
         <Checkbox isSelected={unlisted} onChange={setUnlisted} className="group flex min-h-11 items-center gap-3">
-          <span className="flex size-6 shrink-0 items-center justify-center border-[2.5px] border-ink group-data-selected:bg-ink">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-key border-2 border-ink-soft group-data-selected:bg-ink">
             <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-paper stroke-[2.5] opacity-0 group-data-selected:opacity-100" aria-hidden="true">
               <path d="M3 8.5l3 3 7-7" />
             </svg>

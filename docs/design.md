@@ -150,3 +150,33 @@ On dark stock the outline is riso blue and the offset is near black.
   `mark-cut*.png` and `wordmark*.png`
 
 The flat SVGs in `docs/brand/` are the source outlines and stay for print.
+
+## 2026-12-22: the ink wash
+
+The boards read as jarring: saturated pink slabs a column wide, square
+corners, navy outlines around everything. The two inks and the overprint stay;
+everything around them gets quieter. This replaces the colour table, "square
+blocks, no shadows" and the pink offset in the earlier entries.
+
+**Colour.** Notes are a wash of each ink rather than a flat block of it, so the
+overlap is a soft lilac. Full-strength pink is for votes and who's done.
+Ink is a softer navy, focus rings and the timer line are blue, and dark stock
+is closer to neutral. Panels and fields sit on `surface`, a step lighter than
+`paper`; `edge` outlines controls (3:1 or better on paper and surface) and
+`line` stays for hairlines. All text pairs measure 4.7:1 or better.
+
+**Shape.** Three radii by size: `control` 8px, `note` 10px, `panel` 14px. Only
+things that float (dock, menus, sheets, a picked up note) have a shadow, and
+there is one, `shadow-float`.
+
+**Type.** Bagel Fat One is for the wordmark, page and sheet titles, the retro's
+name, ranks and the timer. Column titles and retro lists are Familjen Grotesk.
+
+**One solid button.** The current stage is a tint, so the next step is the only
+solid thing in the bar.
+
+**Motion.** Springs are slower and close to critically damped, and new notes
+settle in from 94% rather than wiping down. Their text is never faded, so it
+meets contrast from the first frame.
+
+Informed by: screenshots of a seeded retro at every stage, before and after.

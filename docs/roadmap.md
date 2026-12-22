@@ -87,6 +87,10 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 - [ ] Instant sends for notes, votes, ready and reactions (optional)
 - [x] Screenshots regenerated and a `design.md` entry
 
+## M9: The ink wash
+
+- [x] Softer inks, a radius scale, one float shadow, calmer motion (`design.md`)
+
 ## Later
 
 - Check-in and check-out moods, with a trend per team

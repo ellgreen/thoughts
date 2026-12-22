@@ -22,7 +22,7 @@ export function ThemeChoice() {
       disallowEmptySelection
       selectedKeys={[theme]}
       onSelectionChange={(keys) => setTheme([...keys][0] as Theme)}
-      className="grid grid-cols-3 border-[1.5px] border-ink"
+      className="grid grid-cols-3 overflow-hidden rounded-control border border-edge"
     >
       {choices.map((c) => (
         <ToggleButton key={c.id} id={c.id} className="min-h-11 text-sm font-semibold hover:bg-blue-tint data-selected:bg-ink data-selected:text-paper">

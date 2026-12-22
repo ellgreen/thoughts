@@ -96,7 +96,7 @@ export function Discuss() {
             </>
           )}
           <Checkbox isSelected={follow} onChange={toggleFollow} className="group flex min-h-11 items-center gap-2 text-sm font-semibold">
-            <span className="flex size-5 shrink-0 items-center justify-center border-[2.5px] border-ink group-data-selected:bg-ink">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-key border-2 border-ink-soft group-data-selected:bg-ink">
               <svg viewBox="0 0 16 16" className="size-3.5 fill-none stroke-paper stroke-[2.5] opacity-0 group-data-selected:opacity-100" aria-hidden="true">
                 <path d="M3 8.5l3 3 7-7" />
               </svg>
@@ -113,15 +113,15 @@ export function Discuss() {
             const hasVotes = (g.votes ?? 0) > 0;
             return (
               <li key={g.id} data-spot={g.id} data-column-index={columnIndex.get(g.columnId)} className={`flex flex-col gap-3 ${focus ? "text-lg" : ""}`}>
-                {!focus && !hasVotes && i === voted && voted > 0 && <p className="border-t-[1.5px] border-line pt-4 text-sm font-bold text-ink-soft">No votes</p>}
+                {!focus && !hasVotes && i === voted && voted > 0 && <p className="border-t border-line pt-4 text-sm font-bold text-ink-soft">No votes</p>}
                 <div className={`relative isolate ${hasVotes ? "grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-3" : ""}`}>
-                  {here && <motion.div layoutId="spot" transition={move} className="absolute -inset-3 -z-10 bg-blue-tint/50" />}
+                  {here && <motion.div layoutId="spot" transition={move} className="absolute -inset-3 -z-10 rounded-panel bg-blue-tint/45" />}
                   {hasVotes && (
                     <motion.span
                       initial={arrived ? { opacity: 0, y: 8 } : false}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ ...enter, delay: 0.35 }}
-                      className="font-display text-5xl leading-none"
+                      className="pt-1 font-display text-4xl leading-none"
                       aria-hidden="true"
                     >
                       {i + 1}
@@ -131,7 +131,7 @@ export function Discuss() {
                     <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="text-sm font-bold text-ink-soft">{column?.title}</span>
                       {here && (
-                        <span className="inline-flex items-center bg-ink pl-2 text-sm font-bold text-paper">
+                        <span className="inline-flex items-center rounded-control bg-ink pl-2.5 text-sm font-semibold text-paper">
                           Everyone's here
                           <Button onPress={() => run("spotlight.set", { groupId: "" })} aria-label="Let everyone move on" className="inline-flex size-9 items-center justify-center">
                             <Icon name="close" className="size-4" />
@@ -194,14 +194,14 @@ function Actions({ bare }: { bare?: boolean }) {
         <ActionForm action={a} onDone={() => setEditing(null)} />
       </li>
     ) : (
-      <li key={a.id} className="flex items-start gap-3 border-b-[1.5px] border-line py-3">
+      <li key={a.id} className="flex items-start gap-3 border-b border-line py-3">
         <Checkbox
           isSelected={a.done}
           onChange={(checked) => run("action.done", { id: a.id, done: checked })}
           aria-label={`Done: ${a.what}`}
           className="group mt-0.5 flex size-11 shrink-0 items-center justify-center"
         >
-          <span className="flex size-6 items-center justify-center border-[2.5px] border-ink group-data-selected:bg-ink">
+          <span className="flex size-6 items-center justify-center rounded-key border-2 border-ink-soft group-data-selected:bg-ink">
             <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-paper stroke-[2.5] opacity-0 group-data-selected:opacity-100" aria-hidden="true">
               <path d="M3 8.5l3 3 7-7" />
             </svg>
@@ -249,8 +249,8 @@ function Actions({ bare }: { bare?: boolean }) {
 
   if (bare) return <div className="flex flex-col gap-4">{content}</div>;
   return (
-    <aside className="flex min-w-[min(100%,18rem)] flex-[1_1_22rem] flex-col gap-4 bg-pink-tint p-5 lg:sticky lg:top-20" aria-labelledby="actions-heading">
-      <h2 id="actions-heading" className="text-2xl leading-tight font-bold">
+    <aside className="flex min-w-[min(100%,18rem)] flex-[1_1_22rem] flex-col gap-4 rounded-panel border border-line bg-surface p-5 lg:sticky lg:top-20" aria-labelledby="actions-heading">
+      <h2 id="actions-heading" className="text-xl leading-tight font-bold">
         What we'll do
       </h2>
       {content}
@@ -271,7 +271,7 @@ function ActionForm({ action, onDone }: { action: Action; onDone: () => void }) 
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 border-[1.5px] border-ink bg-paper p-3">
+    <form onSubmit={submit} className="flex flex-col gap-3 rounded-note border border-line bg-paper p-3">
       <TextField value={what} onChange={setWhat} isRequired autoFocus className="flex flex-col gap-1">
         <Label className="font-bold">What's going to happen?</Label>
         <Input className={input} />

@@ -4,15 +4,17 @@
    stray text-white or bg-purple-500 does nothing rather than slipping in. */
 @theme {
   --color-*: initial;
-  --color-paper: oklch(0.972 0.004 250);
-  --color-ink: oklch(0.36 0.14 262);
-  --color-ink-soft: oklch(0.45 0.1 262);
-  --color-blue: oklch(0.55 0.15 255);
-  --color-pink: oklch(0.7 0.24 355);
-  --color-pink-tint: oklch(0.86 0.1 355);
-  --color-blue-tint: oklch(0.85 0.06 250);
+  --color-paper: oklch(0.977 0.004 262);
+  --color-ink: oklch(0.32 0.075 266);
+  --color-ink-soft: oklch(0.48 0.045 264);
+  --color-blue: oklch(0.58 0.11 256);
+  --color-pink: oklch(0.73 0.15 358);
+  --color-pink-tint: oklch(0.915 0.044 0);
+  --color-blue-tint: oklch(0.915 0.034 252);
   --color-alert: oklch(0.93 0.06 355);
-  --color-line: color-mix(in oklch, var(--color-ink) 18%, transparent);
+  --color-line: color-mix(in oklch, var(--color-ink) 13%, transparent);
+  --color-edge: oklch(0.63 0.035 264);
+  --color-surface: oklch(0.996 0.001 262);
   --color-scrim: oklch(0.15 0.04 262 / 0.5);
   --color-transparent: transparent;
 
@@ -22,9 +24,13 @@
 
   --radius-*: initial;
   --radius-key: 4px;
+  --radius-control: 8px;
+  --radius-note: 10px;
+  --radius-panel: 14px;
   --radius-stamp: 9999px;
 
   --shadow-*: initial;
+  --shadow-float: 0 1px 2px oklch(0.2 0.04 264 / 0.08), 0 8px 24px oklch(0.2 0.04 264 / 0.12);
 }
 
 /* Dark is the same two inks printed on dark stock: tints get deeper, and
@@ -41,13 +47,15 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --color-paper: oklch(0.2 0.03 262);
-      --color-ink: oklch(0.93 0.02 250);
-      --color-ink-soft: oklch(0.8 0.04 250);
-      --color-blue: oklch(0.72 0.12 250);
-      --color-pink-tint: oklch(0.42 0.13 355);
-      --color-blue-tint: oklch(0.38 0.09 255);
-      --color-alert: oklch(0.4 0.12 355);
+      --color-paper: oklch(0.205 0.016 264);
+    --color-surface: oklch(0.245 0.018 264);
+    --color-edge: oklch(0.58 0.03 262);
+      --color-ink: oklch(0.925 0.012 256);
+      --color-ink-soft: oklch(0.76 0.025 256);
+      --color-blue: oklch(0.7 0.09 252);
+      --color-pink-tint: oklch(0.345 0.05 340);
+      --color-blue-tint: oklch(0.35 0.045 258);
+      --color-alert: oklch(0.39 0.1 10);
       --blend: screen;
       --mark: url("./assets/mark-dark.png");
       --wordmark: url("./assets/wordmark-dark.webp");
@@ -57,13 +65,15 @@
   }
 
   :root[data-theme="dark"] {
-    --color-paper: oklch(0.2 0.03 262);
-    --color-ink: oklch(0.93 0.02 250);
-    --color-ink-soft: oklch(0.8 0.04 250);
-    --color-blue: oklch(0.72 0.12 250);
-    --color-pink-tint: oklch(0.42 0.13 355);
-    --color-blue-tint: oklch(0.38 0.09 255);
-    --color-alert: oklch(0.4 0.12 355);
+    --color-paper: oklch(0.205 0.016 264);
+    --color-surface: oklch(0.245 0.018 264);
+    --color-edge: oklch(0.58 0.03 262);
+    --color-ink: oklch(0.925 0.012 256);
+    --color-ink-soft: oklch(0.76 0.025 256);
+    --color-blue: oklch(0.7 0.09 252);
+    --color-pink-tint: oklch(0.345 0.05 340);
+    --color-blue-tint: oklch(0.35 0.045 258);
+    --color-alert: oklch(0.39 0.1 10);
     --blend: screen;
     --mark: url("./assets/mark-dark.png");
     --wordmark: url("./assets/wordmark-dark.webp");
@@ -95,7 +105,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-pink);
+    outline: 2px solid var(--color-blue);
     outline-offset: 2px;
   }
 
@@ -167,6 +177,6 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
 }

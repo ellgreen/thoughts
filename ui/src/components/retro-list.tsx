@@ -18,7 +18,7 @@ function StageGlyph({ stage }: { stage: Stage }) {
   return (
     <span className="flex gap-0.5" aria-hidden="true">
       {stages.map((s, i) => (
-        <span key={s.id} className={`size-2.5 ${i <= at ? "bg-ink" : "border-[1.5px] border-ink-soft"}`} />
+        <span key={s.id} className={`size-2 rounded-stamp ${i <= at ? "bg-ink-soft" : "border border-edge"}`} />
       ))}
     </span>
   );
@@ -35,19 +35,16 @@ function Row({ retro: r }: { retro: RetroSummary }) {
   ].filter(Boolean);
 
   return (
-    <li className="border-b-[1.5px] border-line">
+    <li className="border-b border-line">
       <Link
         to="/retros/$retroId"
         params={{ retroId: r.id }}
         viewTransition
-        className="group flex items-center gap-4 py-4 transition-transform duration-150 hover:translate-x-1 focus-visible:translate-x-1"
+        className="group flex items-center gap-4 py-4 "
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="relative font-display text-2xl leading-tight">
-            <span aria-hidden="true" className="absolute inset-0 translate-x-[0.045em] translate-y-[0.045em] text-pink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-              {r.title}
-            </span>
-            <span className="relative" style={{ viewTransitionName: `retro-${r.id}` }}>
+          <span className="text-xl leading-tight font-bold">
+            <span className="underline-offset-4 group-hover:underline" style={{ viewTransitionName: `retro-${r.id}` }}>
               {r.title}
             </span>
           </span>
@@ -66,7 +63,7 @@ function Section({ label, retros }: { label: string; retros: RetroSummary[] }) {
   if (retros.length === 0) return null;
   return (
     <section className="flex flex-col" aria-label={label}>
-      <h2 className="border-b-[1.5px] border-line pb-2 text-xs font-bold tracking-widest text-ink-soft uppercase">{label}</h2>
+      <h2 className="border-b border-line pb-2 text-sm font-semibold text-ink-soft">{label}</h2>
       <ol className="flex flex-col">
         {retros.map((r) => (
           <Row key={r.id} retro={r} />

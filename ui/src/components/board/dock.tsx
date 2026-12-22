@@ -19,7 +19,7 @@ export function Dock({ onSlot }: { onSlot: (el: HTMLElement | null) => void }) {
 
   return (
     <div data-dock className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center sm:p-3">
-      <div className="pointer-events-auto flex w-full flex-wrap items-center gap-x-4 gap-y-1 border-t-[1.5px] border-ink bg-paper px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:w-auto sm:max-w-full sm:border-[1.5px] sm:pb-2">
+      <div className="pointer-events-auto flex w-full flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-surface px-3 shadow-float pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:w-auto sm:max-w-full sm:rounded-panel sm:border sm:pb-2">
         {stage !== "discuss" && <ReadyCheck />}
         {stage === "vote" && <VotesLeft />}
         <div ref={onSlot} className="flex flex-wrap items-center gap-2 empty:hidden" />

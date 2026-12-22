@@ -128,8 +128,9 @@ cookie that is Secure whenever the request came over HTTPS.
 
 ## Design
 
-The direction is the two-ink zine in `docs/design.md`: fluoro pink and riso
-blue on cool paper, Bagel Fat One for display, Familjen Grotesk for text. The
+The direction is the two-ink zine in `docs/design.md`, softened to a wash (see
+the newest entry): pink and blue tints on cool paper, full-strength pink for
+votes and who's done, Bagel Fat One for display, Familjen Grotesk for text. The
 one memorable element is overprint: where grouped notes overlap, the inks
 multiply into a third colour. Keep it for that; don't spend it on decoration.
 

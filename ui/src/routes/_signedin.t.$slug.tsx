@@ -42,7 +42,7 @@ function TeamPage() {
         </Button>
       </div>
 
-      <section className="flex flex-col gap-3 bg-pink-tint p-5" aria-labelledby="open-actions">
+      <section className="flex flex-col gap-3 rounded-panel border border-line bg-surface p-5" aria-labelledby="open-actions">
         <h2 id="open-actions" className="text-2xl font-bold">
           Still to do
         </h2>

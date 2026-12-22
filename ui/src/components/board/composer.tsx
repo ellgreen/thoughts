@@ -6,7 +6,7 @@ import { useBoard } from "./context";
 const LIMIT = 500;
 
 export const field =
-  "block w-full resize-none overflow-hidden border-l-[2.5px] border-ink bg-transparent py-2.5 pl-3 text-[17px] leading-snug font-medium text-ink outline-offset-2 placeholder:font-normal placeholder:text-ink-soft";
+  "block w-full resize-none overflow-hidden rounded-note border border-edge bg-surface px-4 py-3 text-base leading-snug font-medium text-ink transition-colors duration-150 focus:border-ink placeholder:font-normal placeholder:text-ink-soft";
 
 export function useGrow(ref: RefObject<HTMLTextAreaElement | null>) {
   useEffect(() => {

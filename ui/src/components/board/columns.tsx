@@ -68,9 +68,9 @@ function ColumnView({ column, index, groups, first, onUsed }: { column: Column; 
 
   return (
     <section data-column-id={column.id} data-column-index={index} className="flex min-w-0 snap-start flex-col gap-4" aria-labelledby={`col-${column.id}`}>
-      <header className="flex flex-col gap-1 border-b-[1.5px] border-line pb-2">
+      <header className="flex flex-col gap-1 pb-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id={`col-${column.id}`} className="font-display text-2xl leading-tight xl:text-3xl">
+          <h2 id={`col-${column.id}`} className="text-xl leading-tight font-bold">
             {column.title}
           </h2>
         </div>
@@ -79,7 +79,7 @@ function ColumnView({ column, index, groups, first, onUsed }: { column: Column; 
 
       {(stage === "reflect" || stage === "group") && <Composer column={column} index={index} first={first} onUsed={onUsed} />}
 
-      <div ref={ref} {...dropProps} className={`flex min-h-24 flex-col gap-4 ${isDropTarget ? "outline-3 outline-offset-4 outline-pink outline-dashed" : ""}`}>
+      <div ref={ref} {...dropProps} className={`flex min-h-24 flex-col gap-3 rounded-note ${isDropTarget ? "outline-3 outline-offset-4 outline-pink outline-dashed" : ""}`}>
         {stage === "reflect" ? (
           <Fragment key="reflect">
             <AnimatePresence initial={false} custom={gone}>
@@ -157,7 +157,7 @@ export function Pile({ group, ink }: { group: Group; ink: Ink }) {
       exit="gone"
       variants={exitFor(group.id)}
       data-group-id={leaving.inert ? undefined : group.id}
-      className={`isolate flex flex-col outline-offset-4 transition-[outline-color] duration-[120ms] ease-out ${isDropTarget ? "outline-3 outline-pink" : target ? "cursor-pointer outline-2 outline-pink outline-dashed" : "outline-2 outline-transparent outline-dashed"}`}
+      className={`isolate rounded-note flex flex-col outline-offset-4 transition-[outline-color] duration-[120ms] ease-out ${isDropTarget ? "outline-3 outline-pink" : target ? "cursor-pointer outline-2 outline-pink outline-dashed" : "outline-2 outline-transparent outline-dashed"}`}
     >
       {(many || group.title) && <GroupTitle group={group} />}
       <div ref={notes} className="flex flex-col">
@@ -170,6 +170,7 @@ export function Pile({ group, ink }: { group: Group; ink: Ink }) {
               showAuthor
               canReact={stage === "discuss"}
               stacked={many}
+              lapped={i > 0}
               ungroupTo={many ? group.columnId : undefined}
             />
           </div>
@@ -199,7 +200,7 @@ function VoteControls({ group }: { group: Group }) {
         onPress={() => run("vote.cast", { groupId: group.id, delta: 1 })}
         isDisabled={left === 0}
         aria-label={`Vote for ${name}`}
-        className="inline-flex size-11 items-center justify-center rounded-stamp border-[1.5px] border-dashed border-ink hover:bg-pink-tint disabled:opacity-40"
+        className="inline-flex size-11 items-center justify-center rounded-stamp border border-edge bg-surface hover:bg-pink-tint disabled:opacity-40"
       >
         <Icon name="plus" />
       </Button>
@@ -247,13 +248,13 @@ function GroupTitle({ group }: { group: Group }) {
         }}
       >
         <TextField aria-label="Group name" value={draft} onChange={setDraft} autoFocus onKeyDown={(e) => e.key === "Escape" && setEditing(false)}>
-          <Input onBlur={() => setEditing(false)} className="w-full border-b-[2.5px] border-ink bg-transparent text-xl font-bold outline-none" />
+          <Input onBlur={() => setEditing(false)} className="w-full border-b-2 border-ink bg-transparent text-lg font-bold outline-none" />
         </TextField>
       </form>
     );
   }
   if (!canName) {
-    return group.title ? <h3 className="mb-2 text-xl leading-tight font-bold">{group.title}</h3> : null;
+    return group.title ? <h3 className="mb-2 text-lg leading-tight font-bold">{group.title}</h3> : null;
   }
   return (
     <Button
@@ -261,7 +262,7 @@ function GroupTitle({ group }: { group: Group }) {
         setDraft(group.title);
         setEditing(true);
       }}
-      className="mb-2 self-start text-left text-xl leading-tight font-bold hover:underline"
+      className="mb-2 self-start text-left text-lg leading-tight font-bold hover:underline"
     >
       {group.title || <span className="font-sans text-base font-semibold text-ink-soft">Name this group</span>}
     </Button>
@@ -286,7 +287,7 @@ function LooseDrop({ columnId }: { columnId: string }) {
     <div
       ref={ref}
       {...dropProps}
-      className={`flex min-h-24 items-center justify-center border-[2.5px] border-dashed border-ink px-4 text-center font-bold ${isDropTarget ? "bg-pink-tint" : ""}`}
+      className={`flex min-h-24 items-center justify-center rounded-note border-2 border-dashed border-edge px-4 text-center font-semibold ${isDropTarget ? "bg-pink-tint" : ""}`}
     >
       {picked ? (
         <Button

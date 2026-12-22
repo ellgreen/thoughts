@@ -11,7 +11,7 @@ export function TeamPicker({ value, onChange }: { value: string; onChange: (id: 
       <Label className="font-bold">
         Team <span className="font-normal text-ink-soft">(retros in a team open with its unfinished actions)</span>
       </Label>
-      <Button className="flex min-h-12 items-center justify-between border-[1.5px] border-ink-soft bg-paper px-3 text-left text-lg">
+      <Button className="flex min-h-12 items-center justify-between rounded-control border border-edge bg-surface px-3 text-left text-base">
         <SelectValue />
         <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2" aria-hidden="true">
           <path d="M4 6l4 4 4-4" />
