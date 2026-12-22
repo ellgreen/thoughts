@@ -15,6 +15,7 @@ import { MovePicker } from "./move";
 import { NoteEditor } from "./note-editor";
 import { AIPanel } from "./suggestions";
 import { LastTime } from "./facilitation";
+import { Waiting } from "./waiting";
 
 export function RetroBoard({ retroId, title, me, gifSearch, ai }: { retroId: string; title: string; me: string; gifSearch: boolean; ai: boolean }) {
   const { board, people, status, send } = useRetroSocket(retroId);
@@ -86,7 +87,10 @@ export function RetroBoard({ retroId, title, me, gifSearch, ai }: { retroId: str
       <div className="-mt-5 flex flex-col gap-5 pb-28">
         <Bar status={status} onSettings={() => setSettings(true)} onStage={setStageTo} />
         <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5">
-          <LastTime />
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-1 empty:hidden">
+            <Waiting />
+            <LastTime />
+          </div>
           {ai ? <AIPanel /> : null}
           {board.retro.stage === "discuss" ? <Discuss /> : <Columns />}
         </div>

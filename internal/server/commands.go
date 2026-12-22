@@ -66,8 +66,9 @@ var commands = map[string]command{
 		Unlisted bool     `json:"unlisted"`
 		Tags     []string `json:"tags"`
 		TeamID   string   `json:"teamId"`
+		StartsAt string   `json:"startsAt"`
 	}) error {
-		return s.UpdateRetro(ctx, id, store.RetroSettings{Title: a.Title, MaxVotes: a.MaxVotes, Unlisted: a.Unlisted, Tags: a.Tags, TeamID: a.TeamID})
+		return s.UpdateRetro(ctx, id, store.RetroSettings{Title: a.Title, MaxVotes: a.MaxVotes, Unlisted: a.Unlisted, Tags: a.Tags, TeamID: a.TeamID, StartsAt: a.StartsAt})
 	}),
 	"timer.start": on(func(ctx context.Context, s *store.Store, id string, _ store.User, a secondsArgs) error {
 		return s.StartTimer(ctx, id, a.Seconds)

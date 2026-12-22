@@ -9,6 +9,8 @@ import { messageOf } from "@/lib/api";
 import { cleanTag, createRetro, tagsQuery, templates, themedTemplate } from "@/lib/retro";
 import { meQuery } from "@/lib/session";
 import { IconButton } from "@/components/icon-button";
+import { fromLocalInput } from "@/lib/start";
+import { StartField } from "./start-field";
 import { TeamPicker } from "./team-picker";
 
 const summary = "min-h-11 cursor-pointer py-2.5 font-bold underline-offset-4 hover:underline";
@@ -39,6 +41,7 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
   const [tagDraft, setTagDraft] = useState("");
   const [unlisted, setUnlisted] = useState(false);
   const [teamId, setTeamId] = useState(initialTeam ?? "");
+  const [starts, setStarts] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [colsOpen, setColsOpen] = useState(false);
@@ -65,7 +68,7 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
     setProblem(null);
     try {
       const allTags = tagDraft.trim() ? [...tags, cleanTag(tagDraft)] : tags;
-      const r = await createRetro({ title, columns: columns.map((c) => ({ title: c.title, description: c.description })), tags: allTags, unlisted, teamId });
+      const r = await createRetro({ title, columns: columns.map((c) => ({ title: c.title, description: c.description })), tags: allTags, unlisted, teamId, startsAt: fromLocalInput(starts) });
       await queryClient.invalidateQueries({ queryKey: ["retros"] });
       await queryClient.invalidateQueries({ queryKey: ["teams"] });
       close();
@@ -166,8 +169,9 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
       </details>
 
       <details>
-        <summary className={summary}>Team, tags and visibility</summary>
+        <summary className={summary}>Start time, team, tags and visibility</summary>
         <div className="mt-3 flex flex-col gap-6">
+          <StartField value={starts} onChange={setStarts} />
           <TeamPicker value={teamId} onChange={setTeamId} />
 
           <div className="flex flex-col gap-2">
@@ -224,7 +228,7 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
 
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" isDisabled={busy} className={button.solid}>
-          {busy ? "Starting…" : "Start the retro"}
+          {starts ? (busy ? "Making…" : "Make the retro") : busy ? "Starting…" : "Start the retro"}
         </Button>
         <Button slot="close" className={button.quiet}>
           Cancel
