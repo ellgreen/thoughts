@@ -28,7 +28,7 @@ export function Bar({ status, onSettings, onStage }: Props) {
   const everyone = people.length > 0 && ready === people.length;
 
   return (
-    <header className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-b-[2.5px] border-ink bg-paper px-4 py-1.5 sm:-mx-6 sm:px-6">
+    <header className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-paper px-4 py-1.5 sm:-mx-6 sm:px-6">
       <div className="order-1 flex min-w-0 flex-1 items-center gap-1">
         <Link to="/" aria-label="thoughts, home" className="inline-flex size-11 shrink-0 items-center justify-center">
           <Mark size={30} />
@@ -57,7 +57,7 @@ export function Bar({ status, onSettings, onStage }: Props) {
       <div className="order-3 flex w-full items-center justify-between gap-4 lg:order-2 lg:w-auto">
         <Stepper at={at} onStage={onStage} />
         {next && (
-          <Button onPress={() => onStage(next.id)} className={`${button.solid} relative min-h-11 px-4 text-sm whitespace-nowrap`}>
+          <Button onPress={() => onStage(next.id)} className={`${button.solid} relative overflow-hidden min-h-11 px-4 text-sm whitespace-nowrap`}>
             {next.next}
             {everyone && <span className="hidden xl:inline">· everyone's done</span>}
             <Kbd keys="]" />
@@ -103,7 +103,7 @@ function Band({ change }: { change: StageChange }) {
       animate={{ x: [from, "0%", "0%", to] }}
       transition={{ duration: pass, times: [0, 0.25 / pass, 0.45 / pass, 1], ease: "easeInOut" }}
       onAnimationComplete={() => setDone(true)}
-      className="bg-ink py-2 text-center font-display text-3xl text-paper"
+      className="bg-blue-tint py-2 text-center font-display text-2xl"
     >
       {label(change.to)}
     </motion.div>
@@ -116,9 +116,9 @@ function Stepper({ at, onStage }: { at: number; onStage: (to: Stage) => void }) 
       <ol className="flex items-center">
         {stages.map((s, i) => (
           <li key={s.id} className="flex items-center">
-            {i > 0 && <span aria-hidden="true" className={`mx-1.5 h-[2px] w-3 sm:w-4 ${i <= at ? "bg-ink" : "bg-line"}`} />}
+            {i > 0 && <span aria-hidden="true" className={`mx-1.5 h-px w-3 sm:w-4 ${i <= at ? "bg-ink" : "bg-line"}`} />}
             {i === at ? (
-              <span aria-current="step" className="bg-ink px-2.5 py-1 text-sm font-bold text-paper">
+              <span aria-current="step" className="rounded-control bg-blue-tint px-2.5 py-1 text-sm font-bold">
                 {s.label}
               </span>
             ) : i === at - 1 ? (
@@ -146,7 +146,7 @@ function Presence({ status }: { status: Status }) {
   const { people, board } = useBoard();
   if (status !== "open") {
     return (
-      <span role="status" className="bg-alert px-2 py-1 text-sm font-semibold whitespace-nowrap">
+      <span role="status" className="rounded-control bg-alert px-2 py-1 text-sm font-semibold whitespace-nowrap">
         {status === "reconnecting" ? "Reconnecting…" : "Connecting…"}
       </span>
     );
@@ -195,7 +195,7 @@ function Presence({ status }: { status: Status }) {
           <span className="max-sm:hidden"> here</span>
         </span>
       </Button>
-      <Tooltip offset={6} className="flex max-w-xs flex-col gap-1 border-[1.5px] border-ink bg-paper px-3 py-2 text-sm text-ink">
+      <Tooltip offset={6} className="flex max-w-xs flex-col gap-1 rounded-control border border-line bg-surface px-3 py-2 shadow-float text-sm text-ink">
         {!checking || done.length === 0 ? (
           <span>{names(people) || "Nobody else yet"}</span>
         ) : (

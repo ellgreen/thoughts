@@ -51,7 +51,7 @@ function Login() {
       </section>
       <div className="flex min-w-[min(100%,280px)] flex-[0_1_400px] flex-col gap-4">
         {failed && (
-          <p role="alert" className="bg-alert px-4 py-3 font-semibold">
+          <p role="alert" className="rounded-control bg-alert px-4 py-3 font-semibold">
             {failures[failed]}
           </p>
         )}
@@ -59,9 +59,9 @@ function Login() {
           <div key={p.id} className="flex flex-col gap-4">
             {i > 0 && (
               <p className="flex items-center gap-3 font-semibold text-ink-soft" aria-hidden="true">
-                <span className="h-[2.5px] flex-1 bg-ink-soft/40" />
+                <span className="h-px flex-1 bg-ink-soft/40" />
                 or
-                <span className="h-[2.5px] flex-1 bg-ink-soft/40" />
+                <span className="h-px flex-1 bg-ink-soft/40" />
               </p>
             )}
             {p.kind === "redirect" ? (
@@ -69,7 +69,7 @@ function Login() {
                 Sign in with {p.label}
               </a>
             ) : (
-              <ProviderForm provider={p} heading={several ? p.label : null} tint={i === 0 ? "bg-pink-tint" : "bg-blue-tint"} submitLabel={submitLabel} />
+              <ProviderForm provider={p} heading={several ? p.label : null} submitLabel={submitLabel} />
             )}
           </div>
         ))}
@@ -78,7 +78,7 @@ function Login() {
   );
 }
 
-function ProviderForm({ provider, heading, tint, submitLabel }: { provider: Provider; heading: string | null; tint: string; submitLabel: string }) {
+function ProviderForm({ provider, heading, submitLabel }: { provider: Provider; heading: string | null; submitLabel: string }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { redirect: to } = Route.useSearch();
@@ -104,7 +104,7 @@ function ProviderForm({ provider, heading, tint, submitLabel }: { provider: Prov
   }
 
   return (
-    <Form onSubmit={submit} className={`flex flex-col gap-4 p-6 sm:p-7 ${tint}`} aria-label={heading ? `Sign in with ${heading}` : undefined}>
+    <Form onSubmit={submit} className={`flex flex-col gap-4 p-6 sm:p-7 rounded-panel border border-line bg-surface`} aria-label={heading ? `Sign in with ${heading}` : undefined}>
       {heading && <h2 className="font-display text-2xl leading-tight">{heading}</h2>}
       {fields.map((f) => (
         <TextField
@@ -117,7 +117,7 @@ function ProviderForm({ provider, heading, tint, submitLabel }: { provider: Prov
           onChange={() => setProblem(null)}
           className="flex flex-col gap-2"
         >
-          <Label className={single ? "font-display text-[28px] leading-tight" : "font-bold"}>{f.label}</Label>
+          <Label className={single ? "text-xl font-bold" : "font-bold"}>{f.label}</Label>
           <Input className={input} />
           {f.help && (
             <Text slot="description" className="text-sm">
@@ -127,7 +127,7 @@ function ProviderForm({ provider, heading, tint, submitLabel }: { provider: Prov
         </TextField>
       ))}
       {problem && (
-        <p role="alert" className="bg-alert px-3 py-2 text-sm font-semibold">
+        <p role="alert" className="rounded-control bg-alert px-3 py-2 text-sm font-semibold">
           {problem}
         </p>
       )}

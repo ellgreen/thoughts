@@ -94,11 +94,11 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
               key={t.name}
               onPress={() => pick(i)}
               aria-pressed={template === i}
-              className={`flex flex-col gap-2 border-[1.5px] p-3 text-left ${template === i ? "border-ink bg-blue-tint" : "border-line hover:border-ink-soft"}`}
+              className={`flex flex-col gap-2 rounded-note border p-3 text-left ${template === i ? "border-ink-soft bg-blue-tint" : "border-line hover:border-ink-soft"}`}
             >
               <span className="flex gap-1" aria-hidden="true">
                 {t.columns.map((c) => (
-                  <span key={c.title} className="min-w-0 flex-1 truncate border-t-[3px] border-ink pt-1 text-[11px] leading-tight font-semibold">
+                  <span key={c.title} className="min-w-0 flex-1 truncate border-t-2 border-blue pt-1 text-[11px] leading-tight font-semibold">
                     {c.title}
                   </span>
                 ))}
@@ -190,13 +190,13 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
             </TextField>
             <div className="flex flex-wrap gap-2">
               {tags.map((t) => (
-                <Button key={t} onPress={() => setTags(tags.filter((x) => x !== t))} aria-label={`Remove tag ${t}`} className="min-h-9 bg-pink-tint px-3 text-sm font-semibold">
+                <Button key={t} onPress={() => setTags(tags.filter((x) => x !== t))} aria-label={`Remove tag ${t}`} className="min-h-9 rounded-control bg-blue-tint px-3 text-sm font-semibold">
                   #{t} <span aria-hidden="true">×</span>
                 </Button>
               ))}
               {tagDraft &&
                 suggestions.map((t) => (
-                  <Button key={t} onPress={() => addTag(t)} className="min-h-9 border-[1.5px] border-ink px-3 text-sm">
+                  <Button key={t} onPress={() => addTag(t)} className="min-h-9 rounded-control border border-edge px-3 text-sm">
                     Add #{t}
                   </Button>
                 ))}
@@ -204,7 +204,7 @@ function Form({ close, tag, teamId: initialTeam }: { close: () => void; tag?: st
           </div>
 
           <Checkbox isSelected={unlisted} onChange={setUnlisted} className="group flex min-h-11 items-center gap-3">
-            <span className="flex size-6 shrink-0 items-center justify-center border-[2.5px] border-ink group-data-selected:bg-ink">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-key border-2 border-ink-soft group-data-selected:bg-ink">
               <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-paper stroke-[2.5] opacity-0 group-data-selected:opacity-100" aria-hidden="true">
                 <path d="M3 8.5l3 3 7-7" />
               </svg>
@@ -255,7 +255,7 @@ function ThemeColumns({ onColumns }: { onColumns: (cols: { title: string; descri
   }
 
   return (
-    <div className="flex flex-col gap-2 border-[1.5px] border-dashed border-ink-soft p-3">
+    <div className="flex flex-col gap-2 rounded-note border border-dashed border-edge p-3">
       <TextField value={theme} onChange={setTheme} className="flex flex-col gap-1">
         <Label className="font-semibold">Or make columns for a theme</Label>
         <div className="flex flex-wrap gap-2">

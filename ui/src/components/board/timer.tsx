@@ -159,7 +159,7 @@ export function Timer() {
         </Popover>
       </MenuTrigger>
       {counting && longest > 0 && (
-        <span aria-hidden="true" className="absolute -bottom-[2.5px] left-0 h-[3px] bg-pink transition-[width] duration-300 ease-linear" style={{ width: `${(remaining / longest) * 100}%` }} />
+        <span aria-hidden="true" className="absolute -bottom-px left-0 h-0.5 bg-blue transition-[width] duration-300 ease-linear" style={{ width: `${(remaining / longest) * 100}%` }} />
       )}
     </div>
   );

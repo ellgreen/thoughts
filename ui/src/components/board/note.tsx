@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { Button, Menu, MenuItem, useDrag } from "react-aria-components";
 import { motion, useIsPresent, useReducedMotionConfig, type Variants } from "motion/react";
-import { enter, move, printed, printIn, quick } from "@/components/motion";
+import { move, printed, printIn, quick } from "@/components/motion";
 import { Item, QuickMenu } from "@/components/menu";
 import { reactions, type Note } from "@/lib/retro";
 import { useToast } from "@/components/toast";
@@ -13,8 +13,9 @@ export type Ink = "pink" | "blue";
 export const inkFor = (columnIndex: number): Ink => (columnIndex % 2 === 0 ? "pink" : "blue");
 
 const tint = { pink: "bg-pink-tint", blue: "bg-blue-tint" };
+const veil = { pink: "bg-pink-tint/35", blue: "bg-blue-tint/35" };
 const halftone = { pink: "var(--color-pink)", blue: "var(--color-blue)" };
-const dots = (ink: Ink) => `radial-gradient(${halftone[ink]} 28%, transparent 31%)`;
+const dots = (ink: Ink) => `radial-gradient(color-mix(in oklch, ${halftone[ink]} 38%, transparent) 26%, transparent 31%)`;
 
 // A moved note's old copy stays until its new one has travelled into place;
 // it must not be found, read or pressed meanwhile.
@@ -47,14 +48,15 @@ export function HiddenNote({ id, size = 1, ink }: { id: string; size?: number; i
       {...arrival}
       exit="gone"
       variants={exitFor(id)}
-      transition={{ default: move, clipPath: enter }}
+      transition={move}
       role="img"
       aria-label="Someone's thought, hidden until grouping"
-      className="w-full opacity-60"
+      className={`w-full rounded-note ${veil[ink]}`}
       style={{
         height: 28 + size * 22,
         backgroundImage: dots(ink),
         backgroundSize: "9px 9px",
+        backgroundRepeat: "round",
       }}
     />
   );
@@ -65,9 +67,9 @@ function Develop({ ink, delay }: { ink: Ink; delay: number }) {
   return (
     <motion.span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0"
+      className="pointer-events-none absolute inset-0 rounded-note"
       style={{ backgroundImage: dots(ink) }}
-      initial={{ backgroundSize: "9px 9px", opacity: 0.6 }}
+      initial={{ backgroundSize: "9px 9px", opacity: 1 }}
       animate={{ backgroundSize: "3px 3px", opacity: 0 }}
       transition={{ duration: 0.26, delay }}
     />
@@ -81,12 +83,14 @@ type Props = {
   showAuthor: boolean;
   canReact: boolean;
   stacked?: boolean;
+  // lapped notes start under the one before, so their text clears the overlap.
+  lapped?: boolean;
   // ungroupTo is the column to take the note out into, when it's in a group
   // with others.
   ungroupTo?: string;
 };
 
-export function NoteCard({ note, ink, draggable, showAuthor, canReact, stacked, ungroupTo }: Props) {
+export function NoteCard({ note, ink, draggable, showAuthor, canReact, stacked, lapped, ungroupTo }: Props) {
   const { board, editNote, moveNote, run, setDragging, picked, setPicked } = useBoard();
   const [editing, setEditing] = useState(false);
   const toast = useToast();
@@ -106,6 +110,7 @@ export function NoteCard({ note, ink, draggable, showAuthor, canReact, stacked, 
   const stage = board.retro.stage;
   const editable = note.mine && (stage === "reflect" || stage === "group");
 
+  const menuOnly = !showAuthor && !canReact;
   const isPicked = picked === note.id;
 
   function pick(e: MouseEvent<HTMLElement>) {
@@ -137,7 +142,7 @@ export function NoteCard({ note, ink, draggable, showAuthor, canReact, stacked, 
       animate={{ ...arrival.animate, rotate: isPicked ? 2 : 0, y: isPicked ? -4 : 0 }}
       exit="gone"
       variants={exitFor(note.id)}
-      transition={{ default: move, clipPath: enter }}
+      transition={move}
       className={isPicked ? "relative z-10" : undefined}
     >
     {/* The press is on the card rather than a button inside it: Firefox won't
@@ -149,24 +154,24 @@ export function NoteCard({ note, ink, draggable, showAuthor, canReact, stacked, 
       aria-label={`${note.content ?? ""}${showAuthor && note.author ? `, by ${note.author.name}` : ""}`}
       {...pointerDrag}
       onClick={pick}
-      className={`group/note relative flex flex-col gap-2 p-4 text-[17px] leading-snug font-medium outline-offset-2 ${tint[ink]} ${stacked ? "overprint" : ""} ${isDragging ? "opacity-40" : ""} ${draggable ? "cursor-grab transition-shadow duration-150" : ""} ${isPicked ? "shadow-[4px_4px_0_var(--color-pink)]" : ""}`}
+      className={`group/note relative flex flex-col gap-1.5 rounded-note pb-3.5 text-base leading-snug font-medium outline-offset-2 ${lapped ? "pt-7" : "pt-3.5"} ${menuOnly ? "pr-12 pl-4" : "px-4"} ${tint[ink]} ${stacked ? "overprint" : ""} ${isDragging ? "opacity-40" : ""} ${draggable ? "cursor-grab transition-shadow duration-150" : ""} ${isPicked ? "shadow-float" : ""}`}
     >
       {editing ? (
         <EditField note={note} onDone={() => setEditing(false)} />
       ) : (
         note.content && <p data-testid="note-content" className="break-words whitespace-pre-wrap">{note.content}</p>
       )}
-      {note.imgUrl && <img src={note.imgUrl} alt="" className="max-h-56 w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />}
+      {note.imgUrl && <img src={note.imgUrl} alt="" className="max-h-56 w-full rounded-control object-cover" loading="lazy" referrerPolicy="no-referrer" />}
       {(showAuthor && note.author) || editable || canReact ? (
-        <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1">
-          {showAuthor && note.author && <span className={`text-[13px] ${note.mine ? "font-bold" : "font-semibold"}`}>{note.mine ? "You" : note.author.name}</span>}
+        <div className={menuOnly ? "absolute top-1.5 right-1.5" : "flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1"}>
+          {showAuthor && note.author && <span className={`text-[13px] ${note.mine ? "font-bold" : "font-medium text-ink-soft"}`}>{note.mine ? "You" : note.author.name}</span>}
           {canReact && <Reactions note={note} />}
           {(editable || (stage === "group" && draggable)) && (
             <QuickMenu
               placement="bottom end"
               className="min-w-48"
               trigger={
-                <Button aria-label="Note options" className="ml-auto inline-flex size-9 items-center justify-center opacity-40 hover:bg-paper/60 focus-visible:opacity-100! aria-expanded:opacity-100! pointer-fine:opacity-0 group-focus-within/note:opacity-100! group-hover/note:opacity-100!">
+                <Button aria-label="Note options" className="ml-auto inline-flex size-9 items-center justify-center opacity-40 rounded-control hover:bg-surface/60 focus-visible:opacity-100! aria-expanded:opacity-100! pointer-fine:opacity-0 group-focus-within/note:opacity-100! group-hover/note:opacity-100!">
                   <svg viewBox="0 0 20 20" className="size-5 fill-current" aria-hidden="true">
                     <circle cx="4" cy="10" r="1.8" />
                     <circle cx="10" cy="10" r="1.8" />
@@ -239,7 +244,7 @@ function EditField({ note, onDone }: { note: Note; onDone: () => void }) {
       onKeyDown={onKeyDown}
       onBlur={save}
       onFocus={(e) => e.currentTarget.setSelectionRange(text.length, text.length)}
-      className={`${field} bg-paper/60 pr-2`}
+      className={`${field} bg-surface/60`}
     />
   );
 }

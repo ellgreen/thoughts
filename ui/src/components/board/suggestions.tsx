@@ -97,7 +97,7 @@ function SuggestionCard({ suggestion: s }: { suggestion: Suggestion }) {
         : s.items.map((x) => ({ title: x.what, detail: x.groupId && `From “${groupLabel(x.groupId)}”` }));
 
   return (
-    <article className="flex flex-col gap-3 border-[1.5px] border-line bg-paper p-4" aria-label={heading}>
+    <article className="flex flex-col gap-3 rounded-note border border-line bg-surface p-4" aria-label={heading}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl leading-tight font-bold">{heading}</h2>
         <span className="text-sm text-ink-soft">The AI saw the notes, never who wrote them. Nothing changes until someone applies it.</span>

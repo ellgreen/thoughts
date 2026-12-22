@@ -5,7 +5,7 @@ export type Theme = "system" | "light" | "dark";
 const KEY = "thoughts.theme";
 // These must stay in step with --color-paper in index.css and the
 // theme-color metas in index.html.
-const paper = { light: "#f4f6f8", dark: "#0e1624" };
+const paper = { light: "#f6f7fa", dark: "#13171f" };
 
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 const listeners = new Set<() => void>();
