@@ -131,3 +131,15 @@ func TestSummaryLinksNeedSomeoneSignedInAndCanBeTurnedOff(t *testing.T) {
 		}
 	}
 }
+
+func TestLogsLeaveOutTheShareToken(t *testing.T) {
+	for path, want := range map[string]string{
+		"/s/SECRET":             "/s/…",
+		"/api/summaries/SECRET": "/api/summaries/…",
+		"/api/retros/1/summary": "/api/retros/1/summary",
+	} {
+		if got := loggedPath(path); got != want {
+			t.Errorf("loggedPath(%q) = %q, want %q", path, got, want)
+		}
+	}
+}
