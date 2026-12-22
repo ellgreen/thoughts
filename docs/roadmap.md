@@ -94,6 +94,8 @@ Each line is a phase in `ui-plan.md`; read that phase before starting it.
 ## M10: Before, after and around the meeting
 
 - [x] A start time, and writing before the meeting
+- [x] A summary to wrap up with, which can be shared by link
+- [x] Link previews
 
 ## Later
 
