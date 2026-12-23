@@ -42,14 +42,11 @@ function Row({ retro: r }: { retro: RetroSummary }) {
       <Link
         to="/retros/$retroId"
         params={{ retroId: r.id }}
-        viewTransition
         className="group flex items-center gap-4 py-4 "
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="text-xl leading-tight font-bold">
-            <span className="underline-offset-4 group-hover:underline" style={{ viewTransitionName: `retro-${r.id}` }}>
-              {r.title}
-            </span>
+            <span className="underline-offset-4 group-hover:underline">{r.title}</span>
           </span>
           <span className="text-sm text-ink-soft">{meta.join(" · ")}</span>
         </span>

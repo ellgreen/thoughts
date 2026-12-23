@@ -2,9 +2,9 @@
 #
 #   blender -b -P icons.py -- . ../../../ui ..
 #
-# The tiles (mark.png, mark-dark.png) give the favicons and touch icon; the
-# transparent stickers (mark-cut*.png, wordmark*.png) give the app's mark and
-# wordmark and the README lockup.
+# The transparent stickers (mark-cut*.png, wordmark*.png) give the favicons, the
+# app's mark and wordmark and the README lockup. Only the touch icon uses a tile
+# (mark.png), because iOS paints transparent icons black.
 import base64, os, sys, tempfile
 
 import bpy
@@ -71,10 +71,10 @@ def lockup(mark, word, width):
     return width_of(out, width)
 
 
-light, dark = load("mark.png"), load("mark-dark.png")
+light, dark = (trim(load(f"mark-cut{s}.png"), square=True) for s in ("", "-dark"))
 for n in (16, 32, 48):
     save(resize(light, n, n), f"{ui}/public/favicon-{n}.png")
-save(resize(light, 180, 180), f"{ui}/public/apple-touch-icon.png")
+save(resize(load("mark.png"), 180, 180), f"{ui}/public/apple-touch-icon.png")
 
 tmp = tempfile.mkdtemp()
 data = {}

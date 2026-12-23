@@ -180,3 +180,17 @@ settle in from 94% rather than wiping down. Their text is never faded, so it
 meets contrast from the first frame.
 
 Informed by: screenshots of a seeded retro at every stage, before and after.
+
+## 2026-12-23: opening a retro, and a favicon without a tile
+
+**Opening.** The title no longer travels from the list into the bar. The list
+and the bar set it in different faces, so it crossed over as two ghosts, and
+the header left before the page did. Now the list stays until the retro is
+ready, its bar comes first with the title in place, and the board follows whole.
+
+**Favicon.** It is cut from the transparent sticker, like the mark in the app.
+The tile read as a box in the tab strip. The touch icon keeps its tile, because
+iOS paints transparent icons black.
+
+Informed by: a frame-by-frame recording of opening a retro, and both icons at
+16 and 32px on light and dark tabs.

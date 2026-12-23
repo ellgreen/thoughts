@@ -2,13 +2,13 @@ import { useCallback, useMemo, useState } from "react";
 import { LayoutGroup } from "motion/react";
 import { useToast } from "@/components/toast";
 import { useShortcut } from "@/keys/keys";
-import { stages, type Note, type Stage } from "@/lib/retro";
+import { stages, type Note, type Retro, type Stage } from "@/lib/retro";
 import { useRetroSocket } from "@/lib/socket";
 import { ChangesProvider } from "./changes";
 import { Columns } from "./columns";
 import { BoardContext, noteById, type BoardApi } from "./context";
 import { Discuss } from "./discuss";
-import { Bar } from "./bar";
+import { Bar, OpeningBar } from "./bar";
 import { Dock } from "./dock";
 import { Settings, StageConfirm } from "./header";
 import { MovePicker } from "./move";
@@ -17,8 +17,8 @@ import { AIPanel } from "./suggestions";
 import { LastTime } from "./facilitation";
 import { Waiting } from "./waiting";
 
-export function RetroBoard({ retroId, title, me, gifSearch, ai }: { retroId: string; title: string; me: string; gifSearch: boolean; ai: boolean }) {
-  const { board, people, status, send } = useRetroSocket(retroId);
+export function RetroBoard({ retro, me, gifSearch, ai }: { retro: Retro; me: string; gifSearch: boolean; ai: boolean }) {
+  const { board, people, status, send } = useRetroSocket(retro.id);
   const toast = useToast();
   const [editing, setEditing] = useState<Note | null>(null);
   const [moving, setMoving] = useState<Note | null>(null);
@@ -67,13 +67,13 @@ export function RetroBoard({ retroId, title, me, gifSearch, ai }: { retroId: str
 
   useShortcut({ id: "next-stage", keys: "]", label: "Next stage", section: "Retro", run: () => at < 3 && setStageTo(stages[at + 1].id) }, !!board && at < 3);
   useShortcut({ id: "prev-stage", keys: "[", label: "Previous stage", section: "Retro", run: () => at > 0 && setStageTo(stages[at - 1].id) }, !!board && at > 0);
-  if (!api || !board) {
+  // Presence arrives just after the first board; waiting for both means the
+  // room appears once, rather than going from "0 here" to "1 here".
+  if (!api || !board || people.length === 0) {
     return (
-      <div className="flex flex-col gap-2">
-        <h1 className="font-display text-2xl leading-tight" style={{ viewTransitionName: `retro-${retroId}` }}>
-          {title}
-        </h1>
-        <p className="text-lg" role="status">
+      <div className="-mt-5 flex flex-col gap-5">
+        <OpeningBar retro={retro} />
+        <p className="animate-[fade_200ms_600ms_both] text-lg" role="status">
           {status === "reconnecting" ? "Can't reach the retro. Trying again…" : "Opening the retro…"}
         </p>
       </div>
