@@ -197,3 +197,22 @@ of the overprint is a curve and not a run of short straight lines.
 
 Informed by: a frame-by-frame recording of opening a retro, and both icons at
 16 and 32px on light and dark tabs.
+
+## 2026-12-23: the bubbles are the o
+
+The puffy blue wordmark, with its outline and offset block, was the loudest
+thing left after the ink wash. It is now set in plain ink like the page titles,
+and the "o" is the two bubbles, without their outline. This replaces the
+wordmark in the 2026-12-20 entry.
+
+The bubbles never sit beside the wordmark, which already has them. On their own
+they are the favicon and the board bar's mark, where they keep the outline.
+
+- `ui/src/assets/letters.svg` is "th ughts" in Bagel Fat One, with the gap
+- `docs/brand/3d/bubbles.png` and `bubbles-dark.png` are `mark.py`'s renders
+  before `sticker.py`; `icons.py` (`-- . ../../../ui`) cuts the "o" from them
+- `docs/brand/logo.html` and `preview.html` become the README logo and the link
+  preview through `ui/e2e/screenshots.spec.ts`
+
+Informed by: the bubbles flat and puffy, at three sizes, with and without the
+outline, at 26px and up on both stocks.

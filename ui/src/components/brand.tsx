@@ -1,10 +1,13 @@
-const sizes = {
-  sm: "h-[34px] bg-(image:--wordmark)",
-  lg: "h-[clamp(76px,17vw,150px)] bg-(image:--wordmark-lg)",
-};
+const sizes = { sm: "h-[31px]", lg: "h-[clamp(52px,11vw,104px)]" };
 
+// The bubbles' place is repeated in docs/brand/wordmark.css.
 export function Wordmark({ size = "sm" }: { size?: keyof typeof sizes }) {
-  return <span role="img" aria-label="thoughts" className={`inline-block aspect-[320/85] bg-contain bg-left bg-no-repeat align-middle ${sizes[size]}`} />;
+  return (
+    <span role="img" aria-label="thoughts" className={`relative inline-block aspect-[454.4/97.7] align-middle ${sizes[size]}`}>
+      <span className="absolute inset-0 bg-ink mask-(--letters) mask-contain mask-no-repeat" />
+      <span className="absolute top-[17.81%] left-[22.62%] h-[72.55%] w-[18.79%] bg-(image:--bubbles) bg-contain bg-no-repeat" />
+    </span>
+  );
 }
 
 export function Mark({ size = 32 }: { size?: number }) {
