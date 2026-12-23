@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, Outlet, redirect, useLocation } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect, useMatch } from "@tanstack/react-router";
 import { AccountMenu } from "@/components/account-menu";
 import { Wordmark } from "@/components/brand";
 import { DemoLine } from "@/components/demo";
@@ -18,7 +18,9 @@ export const Route = createFileRoute("/_signedin")({
 
 function SignedIn() {
   const { data: me } = useSuspenseQuery(meQuery);
-  const onBoard = useLocation({ select: (l) => /^\/retros\/[^/]+\/?$/.test(l.pathname) });
+  // useLocation changes as soon as a link is pressed, which took the header
+  // away while the old page was still showing. The match changes with the page.
+  const onBoard = useMatch({ from: "/_signedin/retros/$retroId", shouldThrow: false }) !== undefined;
 
   return (
     <div className="flex min-h-dvh flex-col gap-8 px-4 py-5 sm:px-6">

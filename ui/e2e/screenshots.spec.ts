@@ -142,3 +142,14 @@ test("README screenshots", async ({ browser }) => {
   await dark.evaluate(() => window.scrollTo(0, 0));
   await dark.screenshot({ path: out("discuss-dark") });
 });
+
+test("the logo and the link preview", async ({ browser }) => {
+  const page = await (await browser.newContext({ deviceScaleFactor: 2 })).newPage();
+  await page.goto(new URL("../../docs/brand/logo.html", import.meta.url).href, { waitUntil: "networkidle" });
+  await page.locator(".wordmark").first().screenshot({ path: "../docs/brand/logo.png", omitBackground: true });
+  await page.locator(".wordmark.dark").screenshot({ path: "../docs/brand/logo-dark.png", omitBackground: true });
+
+  const preview = await (await browser.newContext({ viewport: { width: 1200, height: 630 } })).newPage();
+  await preview.goto(new URL("../../docs/brand/preview.html", import.meta.url).href, { waitUntil: "networkidle" });
+  await preview.screenshot({ path: "public/preview.png" });
+});

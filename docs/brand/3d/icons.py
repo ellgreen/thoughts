@@ -1,16 +1,16 @@
 # Cuts every web asset from the full-size renders in this folder:
 #
-#   blender -b -P icons.py -- . ../../../ui ..
+#   blender -b -P icons.py -- . ../../../ui
 #
-# The tiles (mark.png, mark-dark.png) give the favicons and touch icon; the
-# transparent stickers (mark-cut*.png, wordmark*.png) give the app's mark and
-# wordmark and the README lockup.
+# The transparent stickers (mark-cut*.png) give the favicons and the app's mark,
+# and the plain renders (bubbles*.png) the "o" in the wordmark. Only the touch
+# icon uses a tile (mark.png), because iOS paints transparent icons black.
 import base64, os, sys, tempfile
 
 import bpy
 import numpy as np
 
-src, ui, brand = sys.argv[sys.argv.index("--") + 1:][:3]
+src, ui = sys.argv[sys.argv.index("--") + 1:][:2]
 
 
 def load(name):
@@ -61,20 +61,10 @@ def width_of(a, w):
     return resize(a, w, round(a.shape[0] * w / a.shape[1]))
 
 
-def lockup(mark, word, width):
-    h = word.shape[0]
-    mark = resize(mark, h, h)
-    gap = round(h * 0.12)
-    out = np.zeros((h, h + gap + word.shape[1], 4), np.float32)
-    out[:, :h] = mark
-    out[:, h + gap:] = word
-    return width_of(out, width)
-
-
-light, dark = load("mark.png"), load("mark-dark.png")
+light, dark = (trim(load(f"mark-cut{s}.png"), square=True) for s in ("", "-dark"))
 for n in (16, 32, 48):
     save(resize(light, n, n), f"{ui}/public/favicon-{n}.png")
-save(resize(light, 180, 180), f"{ui}/public/apple-touch-icon.png")
+save(resize(load("mark.png"), 180, 180), f"{ui}/public/apple-touch-icon.png")
 
 tmp = tempfile.mkdtemp()
 data = {}
@@ -96,8 +86,5 @@ with open(f"{ui}/public/favicon.svg", "w") as f:
 
 for suffix in ("", "-dark"):
     mark = trim(load(f"mark-cut{suffix}.png"), square=True)
-    word = trim(load(f"wordmark{suffix}.png"))
     save(resize(mark, 128, 128), f"{ui}/src/assets/mark{suffix}.png")
-    save(width_of(word, 320), f"{ui}/src/assets/wordmark{suffix}.webp")
-    save(width_of(word, 1120), f"{ui}/src/assets/wordmark-lg{suffix}.webp")
-    save(lockup(mark, word, 1200), f"{brand}/logo{suffix}.png")
+    save(width_of(trim(load(f"bubbles{suffix}.png")), 360), f"{ui}/src/assets/bubbles{suffix}.webp")

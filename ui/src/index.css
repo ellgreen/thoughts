@@ -40,8 +40,8 @@
   :root {
     --blend: multiply;
     --mark: url("./assets/mark.png");
-    --wordmark: url("./assets/wordmark.webp");
-    --wordmark-lg: url("./assets/wordmark-lg.webp");
+    --letters: url("./assets/letters.svg");
+    --bubbles: url("./assets/bubbles.webp");
     color-scheme: light;
   }
 
@@ -58,8 +58,7 @@
       --color-alert: oklch(0.39 0.1 10);
       --blend: screen;
       --mark: url("./assets/mark-dark.png");
-      --wordmark: url("./assets/wordmark-dark.webp");
-      --wordmark-lg: url("./assets/wordmark-lg-dark.webp");
+      --bubbles: url("./assets/bubbles-dark.webp");
       color-scheme: dark;
     }
   }
@@ -76,8 +75,7 @@
     --color-alert: oklch(0.39 0.1 10);
     --blend: screen;
     --mark: url("./assets/mark-dark.png");
-    --wordmark: url("./assets/wordmark-dark.webp");
-    --wordmark-lg: url("./assets/wordmark-lg-dark.webp");
+    --bubbles: url("./assets/bubbles-dark.webp");
     color-scheme: dark;
   }
 
@@ -144,15 +142,6 @@
 
 @utility overprint {
   mix-blend-mode: var(--blend);
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 150ms;
-}
-
-::view-transition-group(*) {
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .theme-wipe::view-transition-old(root),

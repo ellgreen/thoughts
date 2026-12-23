@@ -1,0 +1,6 @@
+/* The wordmark for the pages in this folder. The bubbles' place is repeated
+   in ui/src/components/brand.tsx. */
+.wordmark { display: block; position: relative; aspect-ratio: 454.4/97.7; background: url("../../ui/src/assets/letters.svg") 0 0 / contain no-repeat; }
+.wordmark::after { content: ""; position: absolute; top: 17.81%; left: 22.62%; width: 18.79%; height: 72.55%; background: url("../../ui/src/assets/bubbles.webp") 0 0 / contain no-repeat; }
+.wordmark.dark { background-image: url("../../ui/src/assets/letters.svg#dark"); }
+.wordmark.dark::after { background-image: url("../../ui/src/assets/bubbles-dark.webp"); }

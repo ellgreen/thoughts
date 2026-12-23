@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- The image link previews show. After changing it, from ui/:
-     pnpm exec playwright screenshot --viewport-size=1200,630 file://$PWD/../docs/brand/preview.html public/preview.png -->
+<!-- The image link previews show. ui/e2e/screenshots.spec.ts renders it to ui/public/preview.png. -->
 <meta charset="utf-8" />
+<link rel="stylesheet" href="wordmark.css" />
 <style>
   @font-face {
     font-family: "Familjen Grotesk";
@@ -18,8 +18,8 @@
     color: oklch(0.32 0.075 266);
     font: 600 44px/1.2 "Familjen Grotesk";
   }
-  .words { position: absolute; left: 80px; top: 128px; width: 560px; }
-  .words img { display: block; width: 520px; margin: 0 0 40px -14px; }
+  .words { position: absolute; left: 80px; top: 150px; width: 560px; }
+  .wordmark { width: 500px; margin: 0 0 52px; }
   .pile { position: absolute; left: 676px; top: 84px; isolation: isolate; font-size: 29px; }
   .note { width: 420px; padding: 32px 30px 58px; border-radius: 20px; mix-blend-mode: multiply; }
   .note + .note { margin-top: -38px; padding-top: 66px; }
@@ -30,7 +30,7 @@
   .votes i { width: 58px; height: 58px; margin-left: -22px; border-radius: 50%; background: oklch(0.73 0.15 358); mix-blend-mode: multiply; }
 </style>
 <div class="words">
-  <img src="3d/wordmark.png" alt="" />
+  <span class="wordmark"></span>
   <p>Retros where everyone writes first and reads later.</p>
 </div>
 <div class="pile">

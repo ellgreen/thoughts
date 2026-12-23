@@ -23,5 +23,5 @@ function RetroPage() {
   const { retroId } = Route.useParams();
   const { data: me } = useSuspenseQuery(meQuery);
   const retro = Route.useLoaderData();
-  return <RetroBoard key={retroId} retroId={retroId} title={retro.title} me={me!.user.id} gifSearch={me!.features.gifSearch} ai={me!.features.ai} />;
+  return <RetroBoard key={retroId} retro={retro} me={me!.user.id} gifSearch={me!.features.gifSearch} ai={me!.features.ai} />;
 }

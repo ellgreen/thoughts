@@ -10,7 +10,7 @@ import { move, pass, thud } from "@/components/motion";
 import { popover } from "@/components/menu";
 import { button, initials } from "@/components/ui";
 import { Kbd, useShortcut, useShortcuts } from "@/keys/keys";
-import { stages, type Stage } from "@/lib/retro";
+import { stages, type Retro, type Stage, type Team } from "@/lib/retro";
 import type { Status } from "@/lib/socket";
 import { setTheme, useShowing } from "@/lib/theme";
 import { useChanges, type StageChange } from "./changes";
@@ -18,6 +18,43 @@ import { useBoard } from "./context";
 import { Timer } from "./timer";
 
 type Props = { status: Status; onSettings: () => void; onStage: (to: Stage) => void };
+
+const bar = "sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-paper px-4 py-1.5 sm:-mx-6 sm:px-6";
+
+export function OpeningBar({ retro }: { retro: Retro }) {
+  return (
+    <header className={bar}>
+      <Heading retro={retro} />
+    </header>
+  );
+}
+
+function Heading({ retro: r, team }: { retro: Retro; team?: Team | null }) {
+  return (
+    <div className="order-1 flex min-w-0 flex-1 items-center gap-1">
+      <Link to="/" aria-label="thoughts, home" className="inline-flex size-11 shrink-0 items-center justify-center">
+        <Mark size={30} />
+      </Link>
+      <div className="flex min-w-0 flex-col">
+        <h1 className="truncate font-display text-2xl leading-tight">{r.title}</h1>
+        {(r.tags.length > 0 || r.teamId) && (
+          <p className="hidden min-h-[1lh] gap-x-2 truncate text-[13px] leading-tight font-semibold text-ink-soft lg:flex">
+            {team && (
+              <a href={`/t/${team.slug}`} className="hover:underline">
+                {team.name}
+              </a>
+            )}
+            {r.tags.map((t) => (
+              <a key={t} href={`/tags/${encodeURIComponent(t)}`} className="hover:underline">
+                #{t}
+              </a>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function Bar({ status, onSettings, onStage }: Props) {
   const { board, people } = useBoard();
@@ -28,31 +65,8 @@ export function Bar({ status, onSettings, onStage }: Props) {
   const everyone = people.length > 0 && ready === people.length;
 
   return (
-    <header className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-paper px-4 py-1.5 sm:-mx-6 sm:px-6">
-      <div className="order-1 flex min-w-0 flex-1 items-center gap-1">
-        <Link to="/" aria-label="thoughts, home" className="inline-flex size-11 shrink-0 items-center justify-center">
-          <Mark size={30} />
-        </Link>
-        <div className="flex min-w-0 flex-col">
-          <h1 className="truncate font-display text-2xl leading-tight" style={{ viewTransitionName: `retro-${r.id}` }}>
-            {r.title}
-          </h1>
-          {(r.tags.length > 0 || board.team) && (
-            <p className="hidden gap-x-2 truncate text-[13px] leading-tight font-semibold text-ink-soft lg:flex">
-              {board.team && (
-                <a href={`/t/${board.team.slug}`} className="hover:underline">
-                  {board.team.name}
-                </a>
-              )}
-              {r.tags.map((t) => (
-                <a key={t} href={`/tags/${encodeURIComponent(t)}`} className="hover:underline">
-                  #{t}
-                </a>
-              ))}
-            </p>
-          )}
-        </div>
-      </div>
+    <header className={bar}>
+      <Heading retro={r} team={board.team} />
 
       <div className="order-3 flex w-full items-center justify-between gap-4 lg:order-2 lg:w-auto">
         <Stepper at={at} onStage={onStage} />
