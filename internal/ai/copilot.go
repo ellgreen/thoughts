@@ -11,7 +11,7 @@ import (
 	copilot "github.com/github/copilot-sdk/go"
 	"github.com/github/copilot-sdk/go/rpc"
 
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 // copilotDriver runs requests through the GitHub Copilot SDK, which talks

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 // TestLiveDriver checks the configured driver against the real provider:

@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/demo"
-	"github.com/ellgreen/thoughts/internal/live"
-	"github.com/ellgreen/thoughts/internal/store"
-	"github.com/ellgreen/thoughts/internal/web"
+	"github.com/pressbed/thoughts/internal/demo"
+	"github.com/pressbed/thoughts/internal/live"
+	"github.com/pressbed/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/web"
 )
 
 type demoResource struct {

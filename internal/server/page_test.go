@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/web"
+	"github.com/pressbed/thoughts/internal/web"
 )
 
 func getPage(path string) *http.Request { return httptest.NewRequest(http.MethodGet, path, nil) }

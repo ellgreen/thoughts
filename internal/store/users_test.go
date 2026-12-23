@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/db"
-	"github.com/ellgreen/thoughts/migrations"
+	"github.com/pressbed/thoughts/internal/db"
+	"github.com/pressbed/thoughts/migrations"
 )
 
 func testStore(t *testing.T) *Store {

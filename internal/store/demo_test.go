@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/db"
-	"github.com/ellgreen/thoughts/migrations"
+	"github.com/pressbed/thoughts/internal/db"
+	"github.com/pressbed/thoughts/migrations"
 )
 
 func demoDB(t *testing.T, migrate bool) (*sql.DB, *Store) {

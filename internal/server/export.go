@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 // markdown writes a finished (or in-progress) retro for pasting into a wiki

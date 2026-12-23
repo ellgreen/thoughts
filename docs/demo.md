@@ -61,7 +61,7 @@ Caddy gets the certificate by itself.
 ```yaml
 services:
   thoughts:
-    image: ghcr.io/ellgreen/thoughts:2
+    image: ghcr.io/pressbed/thoughts:2
     restart: unless-stopped
     environment:
       THOUGHTS_DEMO: "true"

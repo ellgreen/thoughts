@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 // Live tests run against the OpenLDAP in testdata/compose.yml:

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/logging"
+	"github.com/pressbed/thoughts/internal/logging"
 )
 
 func TestDefaultsMatchV1(t *testing.T) {

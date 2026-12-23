@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 func TestKind(t *testing.T) {

@@ -1,4 +1,4 @@
-module github.com/ellgreen/thoughts
+module github.com/pressbed/thoughts
 
 go 1.27.1
 

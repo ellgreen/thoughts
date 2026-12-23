@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 type command func(ctx context.Context, s *store.Store, retroID string, u store.User, args json.RawMessage) error

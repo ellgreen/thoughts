@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/ellgreen/thoughts/internal/config"
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 type Field struct {

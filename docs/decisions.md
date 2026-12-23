@@ -167,3 +167,12 @@ never has a session, so nothing a real person makes can match what the
 hourly clean-up deletes, and demo mode refuses to start on a database holding
 anything else. Simulated people go through the hub and the same commands as
 everyone else. Rules out a shared demo retro wiped on a timer.
+
+## 2026-12-23: the repository and image move to pressbed
+
+The repository is now `pressbed/thoughts` and releases publish only to
+`ghcr.io/pressbed/thoughts`. GitHub redirects the old repository but not the
+old image, so `ghcr.io/ellgreen/thoughts` stays up, frozen at 2.2.0, and
+anyone on it changes the image name once to get newer versions. Replaces "the
+same image" in the first entry. Rules out publishing to both addresses, which
+would need a personal token in the organisation's secrets.

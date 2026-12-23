@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 type pastActionResource struct {

@@ -1,12 +1,17 @@
 # Upgrading from v1 to v2
 
-Change the image tag and restart. v2 converts v1's data on its first start,
-and keeps a copy of the v1 database next to it first.
+Change the image and restart. v2 converts v1's data on its first start, and
+keeps a copy of the v1 database next to it first.
 
 ```bash
-docker pull ghcr.io/ellgreen/thoughts:2
-docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/ellgreen/thoughts:2
+docker pull ghcr.io/pressbed/thoughts:2
+docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/pressbed/thoughts:2
 ```
+
+The image used to be `ghcr.io/ellgreen/thoughts`. That address keeps every
+release up to 2.2.0 and gets nothing newer, so if you're on it, v2 included,
+change it to `ghcr.io/pressbed/thoughts`. Your data and settings stay as they
+are.
 
 ## Before you start
 

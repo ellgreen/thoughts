@@ -7,7 +7,7 @@ Self-hosted retros in one container. Nobody sees your notes until everyone's
 written theirs.
 
 ```bash
-docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/ellgreen/thoughts:2
+docker run -p 3000:3000 -v "$PWD/data:/data" ghcr.io/pressbed/thoughts:2
 ```
 
 ![A retro in fifteen seconds: hidden notes, the reveal, grouping, voting, and the groups in order of votes](docs/screenshots/clip.gif)
@@ -59,7 +59,7 @@ Everything thoughts keeps is in
 `/data/thoughts.sqlite`; back up that file.
 
 Binaries for Linux, macOS and Windows are on the
-[releases page](https://github.com/ellgreen/thoughts/releases) if you'd rather
+[releases page](https://github.com/pressbed/thoughts/releases) if you'd rather
 not use Docker.
 
 ### Upgrading from v1

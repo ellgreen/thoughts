@@ -7,9 +7,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/ellgreen/thoughts/internal/config"
-	"github.com/ellgreen/thoughts/internal/logging"
-	"github.com/ellgreen/thoughts/internal/server"
+	"github.com/pressbed/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/logging"
+	"github.com/pressbed/thoughts/internal/server"
 )
 
 var version = "dev"

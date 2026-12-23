@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/db"
+	"github.com/pressbed/thoughts/internal/db"
 )
 
 type Summary struct {

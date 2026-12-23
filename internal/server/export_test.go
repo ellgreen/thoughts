@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 func TestMarkdown(t *testing.T) {

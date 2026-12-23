@@ -13,11 +13,11 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/ellgreen/thoughts/internal/config"
-	"github.com/ellgreen/thoughts/internal/db"
-	"github.com/ellgreen/thoughts/internal/demo"
-	"github.com/ellgreen/thoughts/internal/store"
-	"github.com/ellgreen/thoughts/migrations"
+	"github.com/pressbed/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/db"
+	"github.com/pressbed/thoughts/internal/demo"
+	"github.com/pressbed/thoughts/internal/store"
+	"github.com/pressbed/thoughts/migrations"
 )
 
 func demoApp(t *testing.T, pace float64) *app {
