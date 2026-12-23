@@ -28,7 +28,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 
 
-def outline(cx, cy, rx, ry, a_from, a_to, tip, n=40):
+def outline(cx, cy, rx, ry, a_from, a_to, tip, n=160):
     span = (a_to - a_from) % 360
     pts = [(cx + rx * math.cos(math.radians(a_from + span * i / n)),
             cy + ry * math.sin(math.radians(a_from + span * i / n))) for i in range(n + 1)]

@@ -192,5 +192,8 @@ ready, its bar comes first with the title in place, and the board follows whole.
 The tile read as a box in the tab strip. The touch icon keeps its tile, because
 iOS paints transparent icons black.
 
+**Mark.** `mark.py` draws the bubbles from 160 points rather than 40, so the edge
+of the overprint is a curve and not a run of short straight lines.
+
 Informed by: a frame-by-frame recording of opening a retro, and both icons at
 16 and 32px on light and dark tabs.
