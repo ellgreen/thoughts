@@ -10,7 +10,7 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/option"
 	"github.com/anthropics/anthropic-sdk-go/shared/constant"
 
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 type anthropicDriver struct {

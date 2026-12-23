@@ -10,8 +10,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/ellgreen/thoughts/internal/live"
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/live"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 const (

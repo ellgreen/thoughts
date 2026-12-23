@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/chat"
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/chat"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 type fakePoster struct {

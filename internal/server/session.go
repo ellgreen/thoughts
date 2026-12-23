@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/ellgreen/thoughts/internal/auth"
-	"github.com/ellgreen/thoughts/internal/store"
-	"github.com/ellgreen/thoughts/internal/v1import"
+	"github.com/pressbed/thoughts/internal/auth"
+	"github.com/pressbed/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/v1import"
 )
 
 // sessionCookie differs from v1's "session" so the two can sit side by side

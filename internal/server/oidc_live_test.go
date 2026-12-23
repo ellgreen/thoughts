@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/auth"
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/auth"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 // Runs the whole OIDC round trip through Dex from testdata/compose.yml in

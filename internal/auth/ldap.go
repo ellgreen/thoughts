@@ -16,8 +16,8 @@ import (
 
 	"github.com/go-ldap/ldap/v3"
 
-	"github.com/ellgreen/thoughts/internal/config"
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 const ldapTimeout = 10 * time.Second

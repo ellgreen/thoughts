@@ -4,7 +4,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/store"
 )
 
 var mates = []string{"Priya", "Sam", "Jo"}

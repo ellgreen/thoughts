@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/auth"
-	"github.com/ellgreen/thoughts/internal/db"
-	"github.com/ellgreen/thoughts/internal/live"
-	"github.com/ellgreen/thoughts/internal/store"
-	"github.com/ellgreen/thoughts/internal/v1import"
-	"github.com/ellgreen/thoughts/migrations"
+	"github.com/pressbed/thoughts/internal/auth"
+	"github.com/pressbed/thoughts/internal/db"
+	"github.com/pressbed/thoughts/internal/live"
+	"github.com/pressbed/thoughts/internal/store"
+	"github.com/pressbed/thoughts/internal/v1import"
+	"github.com/pressbed/thoughts/migrations"
 )
 
 func TestAV1CookieSignsYouInAsTheSamePerson(t *testing.T) {

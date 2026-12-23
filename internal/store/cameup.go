@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"slices"
 
-	"github.com/ellgreen/thoughts/internal/themes"
+	"github.com/pressbed/thoughts/internal/themes"
 )
 
 const earlierRetros = 50

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/ellgreen/thoughts/migrations"
+	"github.com/pressbed/thoughts/migrations"
 )
 
 func testDB(t *testing.T) *sql.DB {

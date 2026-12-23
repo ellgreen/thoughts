@@ -29,7 +29,7 @@ function SharedSummary() {
         <SummaryPage summary={data} />
       </main>
       <footer className="border-t border-line pt-4 text-sm text-ink-soft">
-        <a href="https://github.com/ellgreen/thoughts" rel="noreferrer" className="underline underline-offset-4">
+        <a href="https://github.com/pressbed/thoughts" rel="noreferrer" className="underline underline-offset-4">
           Made with thoughts
         </a>
       </footer>

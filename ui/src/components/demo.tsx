@@ -6,7 +6,7 @@ import { button } from "@/components/ui";
 import { messageOf } from "@/lib/api";
 import { meQuery, startDemo, type Demo } from "@/lib/session";
 
-const RUN_IT = "https://github.com/ellgreen/thoughts#run-it";
+const RUN_IT = "https://github.com/pressbed/thoughts#run-it";
 const clock = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
 
 export function DemoStart() {

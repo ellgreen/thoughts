@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ellgreen/thoughts/internal/ai"
-	"github.com/ellgreen/thoughts/internal/config"
+	"github.com/pressbed/thoughts/internal/ai"
+	"github.com/pressbed/thoughts/internal/config"
 )
 
 // scripted answers each request with whatever its reply function returns,

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/logging"
+	"github.com/pressbed/thoughts/internal/logging"
 )
 
 // Every setting is an environment variable prefixed THOUGHTS_. Add new ones

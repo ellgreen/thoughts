@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ellgreen/thoughts/internal/db"
-	"github.com/ellgreen/thoughts/internal/store"
-	"github.com/ellgreen/thoughts/migrations"
+	"github.com/pressbed/thoughts/internal/db"
+	"github.com/pressbed/thoughts/internal/store"
+	"github.com/pressbed/thoughts/migrations"
 )
 
 type quietRoom struct{}
